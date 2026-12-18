@@ -1,5 +1,0 @@
----
-namekit: minor
----
-
-Initial release.

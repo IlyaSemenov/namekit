@@ -1,0 +1,22 @@
+# Given-name sources
+
+The given-name dictionaries need names with a reliable gender, including names that are common for both genders, under terms that allow shipping them inside an MIT package that bundlers inline into applications.
+
+## Chosen sources
+
+- English: the 4000 most frequent names of US births from 1940, from the SSA (public domain), without the placeholders that it records for unnamed children, gendered when one sex has at least 95% of births.
+  The 95% threshold applies to these names; a curated list replaces the gender of short forms and of names of another gender in other languages, and adds `Ilya`, a Russian male name outside the 4000.
+  By the SSA data alone, `Alex` is 96% male, `Andrea` 99% female, and `Sasha` 96% female, which would be confident wrong answers for an Alexandra, an Italian Andrea, or a Russian Sasha.
+- Russian: Wikidata given-name items with a Cyrillic native label in Russian or in a language of Russia and its neighbors (CC0), about 1450 names with 0 conflicting genders in the snapshot of 2026-12, and a curated list of common diminutives and missing names.
+  Wikidata classifies Саша and Женя as unisex and Никита, Илья, and Кузьма as male, but lacks most diminutives, such as Дима or Маша.
+
+## Alternatives
+
+- OpenCorpora, the dictionary behind pymorphy, has the best Russian gender data: about 12,800 given names with diminutives and names of common gender.
+  But it is licensed under CC BY-SA 3.0, so the shipped dictionary would carry share-alike and attribution obligations that bundlers silently drop; its site is down, and only a Wayback Machine copy of 2024 is available.
+- datacoon/russiannames (BSD-3-Clause) has frequencies of Russian given names and family names, but its README does not say where the data comes from, and its genders of diminutives are wrong, such as Дима and Слава as female.
+- The exception lists of petrovich (MIT) serve declension rather than gender detection and contain wrong genders for it, such as Свитлана as male.
+- The first names of natasha (MIT) have no gender, contain inflected forms, such as `владимира`, and would add about 100 kB of raw data.
+- BenchCommons/dataset-names publishes no downloadable releases; its Russian names come from Wikidata, and its data is licensed under CC BY 4.0.
+
+Revisit the choice when a source with frequencies of Russian given names under a permissive license appears: frequencies would let the dictionary cover the names of real users rather than the names that have Wikidata items.

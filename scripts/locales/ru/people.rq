@@ -1,0 +1,9 @@
+# People with Russian citizenship born in 1960–2004, with their ru label, given name, family name, and sex.
+SELECT ?person ?label ?given ?family ?sex WHERE {
+  ?person wdt:P27 wd:Q159 ; wdt:P31 wd:Q5 ; wdt:P569 ?born ; wdt:P21 ?sex ; wdt:P735 ?g ; wdt:P734 ?f .
+  FILTER(YEAR(?born) >= 1960 && YEAR(?born) < 2005)
+  ?person rdfs:label ?label . FILTER(LANG(?label) = "ru")
+  ?g rdfs:label ?given . FILTER(LANG(?given) = "ru")
+  ?f rdfs:label ?family . FILTER(LANG(?family) = "ru")
+}
+LIMIT 4000

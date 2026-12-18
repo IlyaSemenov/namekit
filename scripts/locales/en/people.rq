@@ -1,0 +1,9 @@
+# People with US citizenship born in 1960–2004, with their en label, given name, family name, and sex.
+SELECT ?person ?label ?given ?family ?sex WHERE {
+  ?person wdt:P27 wd:Q30 ; wdt:P31 wd:Q5 ; wdt:P569 ?born ; wdt:P21 ?sex ; wdt:P735 ?g ; wdt:P734 ?f .
+  FILTER(YEAR(?born) >= 1960 && YEAR(?born) < 2005)
+  ?person rdfs:label ?label . FILTER(LANG(?label) = "en")
+  ?g rdfs:label ?given . FILTER(LANG(?given) = "en")
+  ?f rdfs:label ?family . FILTER(LANG(?family) = "en")
+}
+LIMIT 4000

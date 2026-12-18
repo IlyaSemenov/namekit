@@ -1,0 +1,2 @@
+# Collapse generated files in GitHub diffs.
+*.generated.ts linguist-generated=true

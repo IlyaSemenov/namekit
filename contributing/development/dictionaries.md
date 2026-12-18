@@ -1,0 +1,69 @@
+# Dictionaries
+
+Each locale keeps the tooling of its dictionary and evaluation in `scripts/locales/<locale>/`:
+
+- `dictionary.ts` exports `dictionary`, the `DictionarySource` of `scripts/lib/dictionary.ts`: how to load the source names and how to normalize a name to a key.
+- `curated-given-names.txt` corrects the dictionary built from the source data: it adds names that the dictionary lacks and replaces genders that the source states wrongly.
+- `evaluation.ts` exports `evaluation`, the `EvaluationSetup` of `scripts/lib/evaluation.ts`: how to find the family name in a label, and in which forms the names are written, such as family name first or with initials.
+- `people.rq` selects people from Wikidata for the evaluation, and `people.csv` is its committed snapshot.
+- A locale may also keep the sources of its dictionary here, such as `ru/given-names.rq` and its committed snapshot `ru/given-names.csv`.
+
+The scripts process every directory of `scripts/locales/`, so a new locale needs this directory beside its `src/locales/<locale>/`.
+
+## Regenerating dictionaries
+
+Run `bun run dictionaries` after changing the sources or the curated list of a locale, or `scripts/build-dictionaries.ts`.
+It writes `src/locales/<locale>/names.generated.ts` and prints the number of names of each gender; never edit these files by hand.
+
+The current sources:
+
+- `en`: the SSA data on given names of US births, downloaded from a pinned Wayback Machine copy into `.cache/` and checked by its SHA-256.
+  The build drops the placeholders that the data records for children registered without a name, such as `Unknown` and `Baby`, then keeps the 4000 most frequent names since 1940.
+- `ru`: the snapshot of the Cyrillic given names of Wikidata that `given-names.rq` selects.
+
+Run `bun run dictionaries --refresh` to query online sources again and update their snapshots; review the diff of the snapshots, because Wikidata changes over time.
+
+## Curating names
+
+- Add a name to `curated-given-names.txt` when the generated dictionary lacks a common name, including a name that the source ranks below the names it keeps, or when the source states a gender too confidently, such as a diminutive of both a male and a female name, or a name of another gender in another language.
+- Mark a name `u` when it is common for both genders; namekit then returns no gender for it alone.
+- Remove an entry that the script reports as repeating the source data.
+
+## Evaluating
+
+Run `bun run evaluate` after changing the dictionaries or the parsing algorithm, and compare its output with the [last results](#last-results).
+It writes the names of people from Wikidata in each form of the locale and parses them with a parser of the locale alone.
+These people are other Wikidata items than the given-name items of the Russian dictionary.
+For each form, it compares the given name, the family name, and the patronymic with the parts of the sample, but not the middle names.
+For each of these parts, it reports the share of the names that have the part in which namekit found it, and the share of the found parts that are correct; a part found in a name without it counts as wrong.
+For the gender, which every sample has, it reports the share of the names in which namekit found it, and the share of those that are correct, also by confidence.
+`bun run evaluate --refresh` queries Wikidata again and updates the snapshots `people.csv`.
+A Wikidata query that runs longer than a minute fails with a timeout; the scripts keep the snapshot when the response has a failed status, other columns, no rows, or rows of another length, so review the diff of a refreshed snapshot.
+Run a failed query again later, when the query service is less loaded.
+
+For a three-word Russian label, the evaluation takes the middle word for the patronymic when it ends in `-ич`, `-вна`, or `-чна`; review these patronymics after refreshing the snapshots.
+
+The samples consist of people with a Wikidata item for their given name, so they may hold more common names than real users do and overstate coverage; they are useful to compare changes and to find wrong results, not to promise numbers.
+
+### Last results
+
+Each cell gives the share of the names with the part in which namekit found it, then the share of the found parts that are correct.
+A count such as `3 wrong` means that namekit found the part in names without it, and an empty cell means that the names do not have the part and namekit found none.
+
+| Form                                      | Names | Given name   | Family name  | Patronymic  | Gender       |
+| ----------------------------------------- | ----: | ------------ | ------------ | ----------- | ------------ |
+| `en`, given name                          |  2023 | 88.7%, 100%  |              |             | 78.8%, 99.2% |
+| `en`, as written                          |  2023 | 88.5%, 100%  | 88.6%, 99.6% |             | 78.5%, 99.2% |
+| `en`, family name, comma, given name      |  2007 | 88.8%, 100%  | 88.9%, 100%  |             | 78.9%, 99.3% |
+| `en`, initial, family name                |  2023 |              | 100%, 100%   |             | none found   |
+| `ru`, given name                          |  1485 | 97.2%, 100%  |              |             | 97.2%, 100%  |
+| `ru`, given name, family name             |  1485 | 98.7%, 99.9% | 97.8%, 99.9% | 2 wrong     | 98.2%, 99.9% |
+| `ru`, family name, given name             |  1485 | 98.7%, 99.9% | 98.7%, 99.9% |             | 98.2%, 99.9% |
+| `ru`, given name, patronymic, family name |  1077 | 100%, 100%   | 100%, 100%   | 100%, 100%  | 99.9%, 100%  |
+| `ru`, family name, given name, patronymic |  1077 | 100%, 100%   | 100%, 100%   | 100%, 100%  | 99.9%, 100%  |
+| `ru`, given name, patronymic              |  1077 | 100%, 100%   |              | 95.4%, 100% | 98.8%, 100%  |
+| `ru`, family name, initials               |  1485 | 1 wrong      | 96.4%, 100%  |             | 79.7%, 99.7% |
+
+- English genders have medium confidence only; the wrong ones are mostly of women with names that are mostly male, such as `Ryan` or `Spencer`.
+- Without a family name, a male patronymic is found only when the given name it is formed from is derived and is a male name of the dictionary, and the given name before it is known too; otherwise its role stays unknown, as the word keeps the family name form of `-ич`, such as `Бабич`.
+  After a known male or unisex given name, a family name with the form of such a patronymic, such as `Абрамович` in `Роман Абрамович`, is read as a patronymic.

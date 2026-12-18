@@ -1,0 +1,21 @@
+# Hand-picked corrections to the dictionary built from the SSA data.
+# The build keeps the 4000 most frequent names of US births since 1940, and makes a name male or female when at least 95% of its births are of that sex, unisex otherwise.
+# The SSA data counts the names registered at birth, so it does not count an `Alex` registered as `Alexandra`, and it does not know the genders that other languages give a name.
+# Each line is a name and its gender, `m`, `f`, or `u` for both; it replaces the gender of a name among the 4000 or adds a name outside them.
+
+# Short forms that both men and women go by; the SSA data registers them mostly for boys, so the build makes them male.
+Alex u
+Jess u
+Sam u
+
+# Names of another gender in other languages that write them in Latin script.
+Andrea u
+Karen u
+Michele u
+Sasha u
+Simone u
+Toni u
+
+# Russian male names outside the 4000 most frequent SSA names.
+# The SSA data also records US girls named `Ilya`, 21% of US registrations for this name, about 90% of them since 2008, but the name is male in Russian and mostly male in the US.
+Ilya m

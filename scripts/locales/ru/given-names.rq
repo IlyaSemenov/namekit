@@ -1,0 +1,10 @@
+# Given names with a Cyrillic native label in Russian or in a language of Russia and its neighbors.
+# South Slavic languages are excluded: some of their names have another gender in Russian, such as the Bulgarian female Петя.
+SELECT ?item ?class ?name ?lang WHERE {
+  VALUES ?class { wd:Q12308941 wd:Q11879590 wd:Q3409032 }
+  ?item wdt:P31 ?class ; wdt:P1705 ?name .
+  BIND(LANG(?name) AS ?lang)
+  FILTER(?lang IN ("ru", "mul", "uk", "be", "kk", "kk-cyrl", "ky", "tg", "tt", "ba", "os", "cv", "ce", "sah", "av", "myv", "mhr", "ab"))
+  FILTER(REGEX(STR(?name), "^[\\p{IsCyrillic}-]+$"))
+}
+ORDER BY ?name ?item

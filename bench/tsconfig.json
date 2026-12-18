@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig",
+  "compilerOptions": {
+    "paths": {
+      "namekit": ["../src"],
+      "namekit/locales": ["../src/locales"]
+    }
+  },
+  "include": ["**/*.ts"]
+}

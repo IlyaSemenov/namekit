@@ -1,6 +1,6 @@
 # namekit
 
-Split a free-form personal name into its parts and infer its grammatical gender.
+Parse a free-form personal name into its parts and infer its grammatical gender.
 
 ```ts
 import { createParser } from "namekit"

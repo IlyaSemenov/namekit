@@ -27,7 +27,7 @@ export interface ParsedName {
 
 /** Functions that parse names with a fixed set of locales; they do not depend on `this`, so they can be destructured. */
 export interface Parser {
-  /** Splits a free-form personal name into its parts and infers its grammatical gender. */
+  /** Parses a free-form personal name into its parts and infers its grammatical gender. */
   parseName(input: string): ParsedName
   /** Returns the given name of a free-form personal name, or `null` when it cannot be determined reliably. */
   getGivenName(input: string): string | null

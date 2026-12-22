@@ -5,6 +5,7 @@ With equal weights for both forms, `Иван Сергеевич` had two reading
 
 A patronymic formed from a known given name, such as `Сергеевич` from `Сергей`, is better evidence than its ending.
 The Russian locale derives the given name from the patronymic, by the regular endings and the irregular patronymics of a few names, such as `Павлович` from `Павел`, and looks it up in its dictionary.
+It does not derive some short forms, such as `Яр`, whose supposed patronymics, such as `Ярович`, are rather family names.
 It reports this through `WordEvidence.known`, which lists the roles `family` and `patronymic` whose evidence is a known name rather than the form of the word, and keeps the family name form of the same word.
 In a reading with a known given name, which `WordEvidence.given` already defines as a known name, the parser weighs known evidence as much as the given name; elsewhere it weighs it as a form.
 

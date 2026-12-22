@@ -24,7 +24,7 @@ describe("ru", () => {
   })
 
   it("leaves the gender of unisex diminutives unknown", () => {
-    for (const name of ["Саша", "Женя", "Валя", "Шура", "Слава"]) {
+    for (const name of ["Саша", "Женя", "Валя", "Шура", "Слава", "Сеня"]) {
       expect(parseName(name)).toMatchObject({ givenName: name, gender: null })
     }
   })
@@ -36,6 +36,7 @@ describe("ru", () => {
       gender: "female",
     })
     expect(parseName("Тамерлан")).toMatchObject({ givenName: "Тамерлан", gender: "male" })
+    expect(parseName("Данил")).toMatchObject({ givenName: "Данил", gender: "male" })
   })
 
   it("leaves the gender unknown for names whose gender varies by language", () => {
@@ -128,12 +129,15 @@ describe("ru", () => {
   })
 
   it("leaves the role ambiguous when the patronymic has no known base name", () => {
-    expect(parseName("Иван Бабич")).toMatchObject({
-      givenName: "Иван",
-      familyName: null,
-      patronymic: null,
-      gender: "male",
-    })
+    // `Демич` and `Ярович` look formed from the short forms `Дёма` and `Яр`, which are not used to recognize patronymics.
+    for (const input of ["Иван Бабич", "Юрий Демич", "Николай Ярович", "Василий Ярикович"]) {
+      expect(parseName(input)).toMatchObject({
+        givenName: input.split(" ")[0],
+        familyName: null,
+        patronymic: null,
+        gender: "male",
+      })
+    }
   })
 
   it("reads initials", () => {

@@ -48,7 +48,7 @@ export const { parseName, getGivenName, guessGender } = createParser([en, ru])
 `namekit/locales` exports the built-in locales, each with the size it adds to a bundle, gzipped:
 
 - `en`: English names in Latin script, about 12 kB;
-- `ru`: Russian names in Cyrillic, about 8 kB.
+- `ru`: Russian names in Cyrillic, about 9 kB.
 
 The parser itself takes about 1.7 kB, and a tree-shaking bundler includes only the locales you import.
 
@@ -176,7 +176,7 @@ All lists are empty for a name without known variants.
 A short form can have many full names, such as 12 for `Chris`, so take the first few when a long list makes your search slow or imprecise.
 
 `getVariants` takes a given name alone, in any case.
-Pass the given name directly when you have it: `getVariants` knows some short forms that the parser does not recognize, such as `Del` in `Del Smith`.
+Pass the given name directly when you have it: `getVariants` knows a few short forms that the parser does not recognize, such as `Del` in `Del Smith`.
 
 `getVariants` returns only direct relations: `Bill` does not give `Will`, although both are short forms of `William`.
 To find other short forms too, look up each name in `fullNames`, collect its `shortForms`, leave out the names you already have, and rank the rest lower: `Bert` leads to `Al` through `Albert`, although a `Bert` can be a `Robert`.
@@ -275,7 +275,7 @@ Locales of the same script share their evidence: with `elvish` and `en` together
 
 ### `ru`
 
-- The dictionary has about 1650 Russian and other Cyrillic given names, including common diminutives.
+- The dictionary has about 1780 Russian and other Cyrillic given names, including common diminutives.
 - A word with the form of a family name can be read as a family name even when it is not a name, such as `Админ`.
 - A family name that is also a known given name can be mistaken for a given name, such as `Калина` in `Андрей Калина` and `Калина А.`, `Ким` in `Марина Ким`, and `Богдан` in `Богдан С.`.
 - Family names and male patronymics share the ending `-ич`, so a given name with such a word alone is ambiguous:

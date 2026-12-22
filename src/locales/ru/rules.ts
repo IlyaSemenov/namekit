@@ -33,30 +33,44 @@ export function getPatronymicGender(key: string): Gender | undefined {
   return undefined
 }
 
-// The endings of male patronymics with the endings of the given names they are formed from, such as `Сергеевич` from `Сергей` or `Ильич` from `Илья`; the first ending that matches applies, so a longer ending precedes the shorter one it ends with.
+// The endings of male patronymics with the endings of the given names they are formed from, such as `Сергеевич` from `Сергей` or `Петрович` from `Петр`; the first ending that matches applies, so a longer ending precedes the shorter one it ends with.
 const malePatronymicEndings: readonly (readonly [string, readonly string[]])[] = [
   ["ьевич", ["ий"]],
   ["иевич", ["ий", "и"]],
   ["ович", [""]],
   ["евич", ["й", "ь"]],
-  ["ич", ["а", "я"]],
 ]
-// Male patronymics whose given name changes more than its ending, such as `Павлович` from `Павел`.
+// Male patronymics whose given name the endings above do not recover: those whose stem changes, such as `Павлович` from `Павел`, and those in `-ич` alone, such as `Ильич` from `Илья`.
+// The names with a patronymic in `-ич` are listed rather than derived, because diminutives form none: `Демич` is a family name, not a patronymic from `Дёма`.
 const irregularPatronymics = new Map([
   ["михайлович", "михаил"],
   ["павлович", "павел"],
   ["львович", "лев"],
   ["яковлевич", "яков"],
+  ["варнавич", "варнава"],
+  ["добрынич", "добрыня"],
+  ["ильич", "илья"],
+  ["кузьмич", "кузьма"],
+  ["лукич", "лука"],
+  ["минич", "мина"],
+  ["никитич", "никита"],
+  ["саввич", "савва"],
+  ["фомич", "фома"],
 ])
 
-/** Returns the candidate keys of the given name that a male patronymic key is formed from, such as `сергей` for `сергеевич`, or none when the key does not end like a male patronymic. */
+// Given names of the dictionary that do not make a word a known patronymic, because it is more likely a family name: `Ярович` is one, and the patronymic from `Ярослав`, the full name of `Яр`, is `Ярославович`.
+const excludedPatronymicBases = new Set(["ник", "свят", "тим", "фил", "эд", "яр", "ярик"])
+
+/** Returns the candidate keys of the given name that a male patronymic key is formed from, such as `сергей` for `сергеевич`, or none when the key does not end like a male patronymic or its only base name is excluded, such as `яр` for `ярович`. */
 export function getPatronymicBaseNames(key: string): string[] {
   const irregular = irregularPatronymics.get(key)
   if (irregular) return [irregular]
   for (const [ending, nameEndings] of malePatronymicEndings) {
     if (!key.endsWith(ending)) continue
     const stem = key.slice(0, -ending.length)
-    return nameEndings.map(nameEnding => stem + nameEnding)
+    return nameEndings
+      .map(nameEnding => stem + nameEnding)
+      .filter(name => !excludedPatronymicBases.has(name))
   }
   return []
 }

@@ -85,6 +85,8 @@ describe("getPatronymicBaseNames", () => {
     ["игоревич", "игорь"],
     ["никитич", "никита"],
     ["ильич", "илья"],
+    ["варнавич", "варнава"],
+    ["добрынич", "добрыня"],
     ["павлович", "павел"],
     ["михайлович", "михаил"],
     ["львович", "лев"],
@@ -96,6 +98,13 @@ describe("getPatronymicBaseNames", () => {
   it("matches irregular patronymics only in their full form", () => {
     expect(getPatronymicBaseNames("павлич")).not.toContain("павел")
     expect(getPatronymicBaseNames("михайлевич")).not.toContain("михаил")
+  })
+
+  it("returns no names for family names that look formed from a short form", () => {
+    // `Дёма` is short for `Демьян`, and `Яр` for `Ярослав`.
+    expect(getPatronymicBaseNames("демич")).toEqual([])
+    expect(getPatronymicBaseNames("ярович")).toEqual([])
+    expect(getPatronymicBaseNames("ярикович")).toEqual([])
   })
 
   it("returns no names for words that do not end like a male patronymic", () => {

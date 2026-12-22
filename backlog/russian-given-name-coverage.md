@@ -1,6 +1,6 @@
 # Russian given-name coverage
 
-The Russian dictionary has about 1650 names from Wikidata and a curated list, which adds common names that the Wikidata snapshot lacks, such as `Арина`, `Мия`, or `Тамерлан`.
+The Russian dictionary has about 1780 names from Wikidata and a curated list, which adds common names that the Wikidata snapshot lacks, such as `Арина`, `Мия`, or `Тамерлан`.
 It still lacks many names of Central Asia and the Caucasus, such as `Эльчин` or `Айсель`, rarer names, and rarer diminutives.
 A missing name gives no evidence of a given name, so a name with a family name form, such as `Эльчин`, is read as a family name.
 Next to another family name form, as in `Эльчин Алиев`, the name order becomes ambiguous.

@@ -122,6 +122,15 @@ const greeting =
 
 The parts keep the spelling and case of the input; namekit only trims whitespace, collapses whitespace between middle names to a space, and normalizes Unicode to NFC.
 
+To get a result without the `null` fields, use a function such as [`pickBy` of Remeda](https://remedajs.com/docs/#pickBy), which removes `null` from the types too:
+
+```ts
+import { isNonNull, pickBy } from "remeda"
+
+pickBy(parseName("John Smith"), isNonNull)
+// { givenName: "John", familyName: "Smith", gender: "male", genderConfidence: "medium" }
+```
+
 ### Recognized names
 
 namekit recognizes these name orders for each locale:

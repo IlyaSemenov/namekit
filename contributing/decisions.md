@@ -7,6 +7,7 @@
 - [Generational suffixes](decisions/api/generational-suffixes.md): the parser removes a suffix listed by a locale before matching the patterns and returns it, rather than reading it by a role in the patterns or the evidence of a word, or skipping it.
 - [Known-name evidence](decisions/api/known-evidence.md): `WordEvidence.known` marks a family name or patronymic known as a name, which outweighs the form of a word next to a known given name, rather than in every reading or by dropping the family name form in the locale.
 - [Name variant lookup](decisions/api/name-variants.md): direct relations in three lists, from variants exported apart from the locales, rather than a flat list, short forms of the same full name, or variants as a part of a locale.
+- [Null for absent parts](decisions/api/null-for-absent-parts.md): every field is always present, with `null` for an absent or unknown part, rather than leaving out absent fields, only the rare ones, or those that the chosen locales cannot produce.
 
 ## Data
 

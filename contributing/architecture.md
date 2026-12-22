@@ -50,6 +50,8 @@ Change the weights only together with the tests of `src/parser.test.ts` that cov
 
 [Gender confidence levels](decisions/api/gender-confidence.md) weighs other forms of the confidence.
 
+The result has every field for every name, with `null` for an absent or unknown part, so that it replaces an earlier result completely; [null for absent parts](decisions/api/null-for-absent-parts.md) weighs leaving such fields out.
+
 ## Dictionaries
 
 `scripts/build-dictionaries.ts` generates `src/locales/<locale>/names.generated.ts` as three `|`-separated lists of keys, male, female, and unisex, in the form of `Locale`'s key normalization, such as lowercase with `ё` spelled as `е` for Russian.

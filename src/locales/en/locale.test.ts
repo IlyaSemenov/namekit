@@ -37,7 +37,7 @@ describe("en", () => {
   })
 
   it("leaves the gender of unisex names unknown", () => {
-    for (const name of ["Alex", "Taylor", "Jordan", "Robin", "Andrea"]) {
+    for (const name of ["Alex", "Sammy", "Taylor", "Jordan", "Robin", "Andrea"]) {
       expect(parseName(name)).toMatchObject({ givenName: name, gender: null })
     }
   })

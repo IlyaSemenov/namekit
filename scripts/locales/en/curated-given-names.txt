@@ -6,7 +6,9 @@
 # Short forms that both men and women go by; the SSA data registers them mostly for boys, so the build makes them male.
 Alex u
 Jess u
+Ronnie u
 Sam u
+Sammy u
 
 # Names of another gender in other languages that write them in Latin script.
 Andrea u

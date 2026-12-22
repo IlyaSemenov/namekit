@@ -37,6 +37,7 @@ describe("parseName", () => {
       familyName: "Петрова",
       middleName: null,
       patronymic: "Сергеевна",
+      suffix: null,
       gender: "female",
       genderConfidence: "high",
     })
@@ -44,6 +45,21 @@ describe("parseName", () => {
 
   it("returns a middle name", () => {
     expect(parseName("John Michael Smith").middleName).toBe("Michael")
+  })
+
+  it("returns a generational suffix", () => {
+    for (const input of [
+      "John Smith Jr.",
+      "John Smith, Jr.",
+      "Smith, John, Jr.",
+      "Smith Jr., John",
+    ]) {
+      expect(parseName(input)).toMatchObject({
+        givenName: "John",
+        familyName: "Smith",
+        suffix: "Jr.",
+      })
+    }
   })
 
   it("ignores surrounding and repeated whitespace", () => {

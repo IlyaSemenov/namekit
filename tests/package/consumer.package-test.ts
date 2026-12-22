@@ -116,6 +116,7 @@ describe.each(["node", "bun"])("%s", runtime => {
         familyName: "Иванова",
         middleName: null,
         patronymic: null,
+        suffix: null,
         gender: "female",
         genderConfidence: "high",
       },

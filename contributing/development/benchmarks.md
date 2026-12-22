@@ -21,5 +21,5 @@ When the [last results](#last-results) come from another machine, measure the co
 
 Node.js 26.14 on Apple M3 Pro:
 
-- `en`, 2023 names: 1.7 µs per name, about 590k names per second.
-- `ru`, 1485 names: 3.7 µs per name, about 270k names per second.
+- `en`, 2023 names: 1.8 µs per name, about 560k names per second.
+- `ru`, 1485 names: 4.0 µs per name, about 250k names per second.

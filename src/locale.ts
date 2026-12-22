@@ -1,3 +1,5 @@
+import { isWord } from "./tokenize"
+
 /** The grammatical gender of a person's name. */
 export type Gender = "male" | "female"
 
@@ -40,6 +42,13 @@ export interface Locale {
    */
   patterns: readonly string[]
   /**
+   * Generational suffixes, such as `jr` and `iii`, in lowercase, in NFC, and without a period.
+   *
+   * The parser recognizes a suffix in any case and with or without a period, at the end of a name or before a comma, and returns it as `suffix`; the patterns do not include it.
+   * With several locales, the suffixes of each apply to every name, whatever its script.
+   */
+  suffixes?: readonly string[]
+  /**
    * Returns the evidence for the roles of a word of the locale's script.
    *
    * The parser passes the word as written, in NFC and with each hyphen written as `-`; the locale normalizes its case and spelling itself.
@@ -51,7 +60,7 @@ export interface Locale {
 /**
  * Checks a locale and returns it.
  *
- * Throws when `script` has the `g` or `y` flag or a pattern is invalid, such as `GX` or `,G`, so that a mistake surfaces where the locale is defined rather than as names that are never recognized.
+ * Throws when `script` has the `g` or `y` flag, or a pattern or a suffix is invalid, such as the pattern `GX` or the suffix `Jr.`, so that a mistake surfaces where the locale is defined rather than as names that are never recognized.
  *
  * @example
  * const elvish = defineLocale({
@@ -66,6 +75,14 @@ export function defineLocale(locale: Locale): Locale {
   }
   for (const pattern of locale.patterns) {
     validatePattern(pattern)
+  }
+  for (const suffix of locale.suffixes ?? []) {
+    // The parser looks up a suffix in this form, so another one would never match.
+    if (!isWord(suffix) || suffix !== suffix.normalize("NFC").toLowerCase()) {
+      throw new Error(
+        `Invalid locale suffix ${JSON.stringify(suffix)}: it is not a single word in lowercase, in NFC, and without a period.`,
+      )
+    }
   }
   return locale
 }

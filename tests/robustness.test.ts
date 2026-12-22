@@ -41,6 +41,7 @@ describe("parseName", () => {
         parsed.familyName,
         parsed.middleName,
         parsed.patronymic,
+        parsed.suffix,
       ]) {
         // A part keeps the spelling of its words; whitespace between them collapses to a space.
         for (const word of part?.split(" ") ?? []) expect(input.normalize("NFC")).toContain(word)

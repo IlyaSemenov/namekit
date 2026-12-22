@@ -19,6 +19,8 @@ export interface ParsedName {
   middleName: string | null
   /** The patronymic as written; `null` when absent, unknown, or written as an initial. */
   patronymic: string | null
+  /** The generational suffix as written, such as `Jr.` or `III`; `null` when absent or when nothing else is recognized in the name. */
+  suffix: string | null
   /** The grammatical gender the name implies; `null` when the name does not imply one or its parts contradict each other. */
   gender: Gender | null
   /** How much evidence supports `gender`; `null` when `gender` is `null`. */
@@ -42,7 +44,7 @@ export interface Parser {
  * const { parseName } = createParser([en, ru])
  *
  * parseName("Петрова Анна Сергеевна")
- * // { givenName: "Анна", familyName: "Петрова", middleName: null, patronymic: "Сергеевна", gender: "female", genderConfidence: "high" }
+ * // { givenName: "Анна", familyName: "Петрова", middleName: null, patronymic: "Сергеевна", suffix: null, gender: "female", genderConfidence: "high" }
  */
 export function createParser(locales: readonly Locale[]): Parser {
   return {
@@ -67,6 +69,7 @@ function createEmptyResult(): ParsedName {
     familyName: null,
     middleName: null,
     patronymic: null,
+    suffix: null,
     gender: null,
     genderConfidence: null,
   }
@@ -92,14 +95,15 @@ interface Assignment {
 /**
  * Parses a name with the given locales.
  *
+ * Takes off the generational suffix, which gives no evidence, so that the patterns describe names without one.
  * Tries every pattern of every locale whose script occurs in the input and scores each reading by the evidence for the role of each word.
  * Of the readings with a positive score, it drops those that put a word with only the form of a patronymic in another role while another reading takes it for a patronymic, and keeps the best-scored of the others.
  * A field is filled only when all of the best readings agree on it, so an ambiguous name order leaves the given and family names unknown while a gender they share is still returned.
  */
 export function parseNameWith(locales: readonly Locale[], input: string): ParsedName {
-  const name = tokenizeName(input)
+  const name = tokenizeName(input, chunk => isGenerationalSuffix(locales, chunk))
   if (!name) return createEmptyResult()
-  const { tokens, comma } = name
+  const { tokens, comma, suffix } = name
   const evidence = tokens.map(token => (token.initial ? {} : analyzeWord(locales, token.text)))
 
   const candidates: { assignment: Assignment; patronymicIndex: number }[] = []
@@ -147,11 +151,12 @@ export function parseNameWith(locales: readonly Locale[], input: string): Parsed
       assignment.hasContradictedWord ? null : getConsistentGender(assignment.genders),
     ),
   )
-  return {
+  const result: ParsedName = {
     givenName: agree(best.map(assignment => assignment.givenName)),
     familyName: agree(best.map(assignment => assignment.familyName)),
     middleName: agree(best.map(assignment => assignment.middleName)),
     patronymic: agree(best.map(assignment => assignment.patronymic)),
+    suffix: null,
     gender,
     genderConfidence: gender
       ? Math.min(...genderSets.map(genders => genders.length)) >= 2
@@ -159,6 +164,21 @@ export function parseNameWith(locales: readonly Locale[], input: string): Parsed
         : "medium"
       : null,
   }
+  // The best readings may have only initials or agree on nothing, as in `J. III`, and a suffix alone says nothing about the name.
+  if (suffix !== null && Object.values(result).some(value => value !== null)) {
+    result.suffix = suffix
+  }
+  return result
+}
+
+/**
+ * Returns whether any locale lists the text, in any case and with or without a period at the end, as a generational suffix.
+ *
+ * The script of the name does not matter, so that the English `III` is also a suffix in `Иван Петров III`.
+ */
+function isGenerationalSuffix(locales: readonly Locale[], text: string): boolean {
+  const key = (text.endsWith(".") ? text.slice(0, -1) : text).toLowerCase()
+  return locales.some(locale => locale.suffixes?.includes(key))
 }
 
 /**

@@ -32,6 +32,7 @@ describe("a custom locale", () => {
       familyName: null,
       middleName: null,
       patronymic: "Faelordis",
+      suffix: null,
       gender: "female",
       genderConfidence: "high",
     })

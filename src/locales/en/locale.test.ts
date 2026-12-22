@@ -87,6 +87,19 @@ describe("en", () => {
     })
   })
 
+  it("reads generational suffixes", () => {
+    for (const suffix of ["Jr.", "Jr", "Jnr", "Sr.", "Snr", "II", "III", "IV"]) {
+      expect(parseName(`John Smith ${suffix}`)).toMatchObject({
+        givenName: "John",
+        familyName: "Smith",
+        middleName: null,
+        suffix,
+      })
+    }
+    // `V` cannot be told from an initial.
+    expect(parseName("John Smith V")).toMatchObject({ familyName: null, suffix: null })
+  })
+
   it("ignores unknown words", () => {
     expect(parseName("admin")).toMatchObject({ givenName: null, gender: null })
     expect(parseName("Qwerty Zyx")).toMatchObject({ givenName: null, familyName: null })

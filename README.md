@@ -9,10 +9,10 @@ import { en, ru } from "namekit/locales"
 const { parseName } = createParser([en, ru])
 
 parseName("Smith, John Michael")
-// { givenName: "John", familyName: "Smith", middleName: "Michael", patronymic: null, gender: "male", genderConfidence: "medium" }
+// { givenName: "John", familyName: "Smith", middleName: "Michael", patronymic: null, suffix: null, gender: "male", genderConfidence: "medium" }
 
 parseName("Петрова Анна Сергеевна")
-// { givenName: "Анна", familyName: "Петрова", middleName: null, patronymic: "Сергеевна", gender: "female", genderConfidence: "high" }
+// { givenName: "Анна", familyName: "Петрова", middleName: null, patronymic: "Сергеевна", suffix: null, gender: "female", genderConfidence: "high" }
 ```
 
 namekit is synchronous, works offline in browsers and on servers, and has no dependencies.
@@ -50,7 +50,7 @@ export const { parseName, getGivenName, guessGender } = createParser([en, ru])
 - `en`: English names in Latin script, about 12 kB;
 - `ru`: Russian names in Cyrillic, about 8 kB.
 
-The parser itself takes about 1.5 kB, and a tree-shaking bundler includes only the locales you import.
+The parser itself takes about 1.7 kB, and a tree-shaking bundler includes only the locales you import.
 
 ### Get the given name and gender
 
@@ -105,6 +105,7 @@ getChangedMessage("Иванова") // "Иванова изменила зада
 - `familyName`: the family name, such as `Петрова`.
 - `middleName`: the middle names, separated by a space, such as `Michael` in `John Michael Smith`.
 - `patronymic`: the patronymic, such as `Сергеевна`.
+- `suffix`: the generational suffix, such as `Jr.` or `III`.
 - `gender`: `"male"` or `"female"`, the grammatical gender that the name implies.
 - `genderConfidence`: how much evidence supports `gender`:
   - `"high"`: two or more parts of the name imply the gender, such as the given name and the family name of `Анна Петрова`, and none contradicts it.
@@ -132,9 +133,10 @@ It also reads:
 
 - names in any case, with extra whitespace, and with `ё` or `е`: `СЕМЁНОВ Пётр` and `Семенов Петр`;
 - initials, which it skips: `J. Smith` and `Иванов И. И.` have a family name but no given name, and `Qwerty J. Smith` has a given name missing from the dictionary;
+- generational suffixes, with or without a period and a comma: `John Smith Jr.`, `John Smith, III`, `Smith, John, Jr.`, and `Smith Jr., John`;
 - hyphenated names, also with the hyphen U+2010 or the non-breaking hyphen U+2011: `Mary-Jane`, `Анна-Мария`, and `Петров-Водкин`.
 
-namekit returns no parts and no gender for an empty string and for words that cannot be a name, such as `user@example.com` or a name with digits or abbreviations like `Jr.`.
+namekit returns no parts and no gender for an empty string and for words that cannot be a name, such as `user@example.com` or a name with digits or abbreviations like `Dr.`.
 It returns no parts either for words that it finds no evidence for, such as `admin`.
 
 ### Find people by a short form of their name
@@ -212,7 +214,7 @@ const elvish = defineLocale({
 const { parseName } = createParser([elvish])
 
 parseName("Saelis Faelordis")
-// { givenName: "Saelis", familyName: null, middleName: null, patronymic: "Faelordis", gender: "female", genderConfidence: "high" }
+// { givenName: "Saelis", familyName: null, middleName: null, patronymic: "Faelordis", suffix: null, gender: "female", genderConfidence: "high" }
 ```
 
 `patterns` lists the orders in which the names are written, one letter per word:
@@ -220,6 +222,10 @@ parseName("Saelis Faelordis")
 - `G` for a given name, `F` for a family name, `M` for a middle name, and `P` for a patronymic;
 - a comma where the input has its comma, such as `F,G` for `Smith, John`;
 - at most one `G`, `F`, and `P` and at most one comma, with words on both sides of it: `defineLocale` throws otherwise.
+
+When names in the language have generational suffixes, list them in `suffixes`, in lowercase and without a period, such as `suffixes: ["jr", "iii"]`.
+namekit finds them at the end of a name or before a comma, so leave them out of `patterns`.
+The suffixes of every locale you pass to `createParser` apply to all names, so do not list a word that is also a common name, such as `junior`: it would be read as a suffix at the end of a name.
 
 `analyzeWord` returns the evidence for the roles that a word can fill:
 
@@ -235,7 +241,7 @@ Locales of the same script share their evidence: with `elvish` and `en` together
 
 ## Limitations
 
-- namekit reads a name as words separated by spaces, each of which is a given name, a family name, a middle name, or a patronymic.
+- namekit reads a name as words separated by spaces, each of which is a given name, a family name, a middle name, a patronymic, or a generational suffix.
   Names that do not fit this model, such as Chinese names written without spaces or Arabic chains of patronymics, cannot be described by a locale.
 - **Gender is a guess about grammar, not about a person.**
   namekit infers the grammatical gender that a name usually implies.
@@ -244,7 +250,7 @@ Locales of the same script share their evidence: with `elvish` and `en` together
 - Each built-in locale recognizes given names by a dictionary of common names.
   A name outside it gives no gender and is recognized only by its position next to a recognized family name, patronymic, or initial.
   A hyphenated given name outside it is recognized when all its parts are in it, such as `Анна-Мария`, and gets their gender, or none when they imply different genders, as in `Анна-Иван`.
-- namekit does not support titles and suffixes, such as `Dr.` or `III`, and family names of several words, such as `García Márquez` or `van der Berg`.
+- namekit does not support titles, such as `Dr.` or `Mrs`, and family names of several words, such as `García Márquez` or `van der Berg`.
 
 ### `en`
 
@@ -252,6 +258,9 @@ Locales of the same script share their evidence: with `elvish` and `en` together
 - Genders follow US births, corrected by a curated list: short forms that men and women go by, such as `Alex`, and names of another gender in other languages, such as `Andrea`, are treated as unisex.
   The curated list also adds `Ilya`, a Russian male name outside the 4000.
 - Family names have no recognizable form, so a name needs a recognized given name or an initial, such as `J. Smith`, and a name written family name first needs a comma: `Smith John` returns no parts.
+- The recognized suffixes are `Jr`, `Jnr`, `Sr`, `Snr`, `II`, `III`, and `IV`.
+  `V` cannot be told from an initial, so `John Smith V` returns no parts.
+  A family name spelled like a suffix, such as `Ii`, is read as the suffix at the end of a name.
 - Every name in Latin script is read as English, so a transliterated Russian name, such as `Dmitry Ivanov`, gets no evidence from its Russian form.
 - `enVariants` covers about 1000 full names and spellings.
   It leaves out archaic short forms, such as `Dobbin` for `Robert`, equivalents in other languages, such as `Ivan` for `John`, and counterparts of the other gender, such as `Roberta` for `Robert`.

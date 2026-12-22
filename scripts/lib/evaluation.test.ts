@@ -9,6 +9,7 @@ const nothing: ParsedName = {
   familyName: null,
   middleName: null,
   patronymic: null,
+  suffix: null,
   gender: null,
   genderConfidence: null,
 }

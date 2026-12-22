@@ -86,7 +86,7 @@ A count such as `3 wrong` means that namekit found the part in names without it,
 | Form                                      | Names | Given name   | Family name  | Patronymic  | Gender       |
 | ----------------------------------------- | ----: | ------------ | ------------ | ----------- | ------------ |
 | `en`, given name                          |  2023 | 88.7%, 100%  |              |             | 78.8%, 99.2% |
-| `en`, as written                          |  2023 | 88.5%, 100%  | 88.6%, 99.6% |             | 78.5%, 99.2% |
+| `en`, as written                          |  2023 | 88.7%, 100%  | 88.9%, 99.7% |             | 78.8%, 99.2% |
 | `en`, family name, comma, given name      |  2007 | 88.8%, 100%  | 88.9%, 100%  |             | 78.9%, 99.3% |
 | `en`, initial, family name                |  2023 |              | 100%, 100%   |             | none found   |
 | `ru`, given name                          |  1485 | 97.2%, 100%  |              |             | 97.2%, 100%  |

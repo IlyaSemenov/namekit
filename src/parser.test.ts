@@ -38,6 +38,7 @@ const latinWords: Record<string, WordEvidence> = {
 const latin = defineLocale({
   script: /\p{Script=Latin}/u,
   patterns: ["G", "GF", "GMF", "F,G", "F,GM"],
+  suffixes: ["jr", "iii"],
   analyzeWord: word => latinWords[word.toLowerCase()] ?? {},
 })
 
@@ -54,6 +55,7 @@ describe("parseNameWith", () => {
       familyName: "Петрова",
       middleName: null,
       patronymic: "Сергеевна",
+      suffix: null,
       gender: "female",
       genderConfidence: "high",
     })
@@ -116,6 +118,7 @@ describe("parseNameWith", () => {
       familyName: null,
       middleName: null,
       patronymic: null,
+      suffix: null,
       gender: null,
       genderConfidence: null,
     })
@@ -190,6 +193,7 @@ describe("parseNameWith", () => {
     it("weighs known evidence as a known name next to a unisex given name", () => {
       expect(parse("Саша Петрович")).toMatchObject({
         patronymic: "Петрович",
+        suffix: null,
         gender: "male",
         genderConfidence: "medium",
       })
@@ -242,6 +246,78 @@ describe("parseNameWith", () => {
       givenName: "John",
       middleName: "Michael",
       familyName: "Smith",
+    })
+  })
+
+  describe("generational suffixes", () => {
+    it("returns a suffix as written apart from the other parts", () => {
+      expect(parse("John Michael Smith Jr.")).toEqual({
+        givenName: "John",
+        familyName: "Smith",
+        middleName: "Michael",
+        patronymic: null,
+        suffix: "Jr.",
+        gender: "male",
+        genderConfidence: "medium",
+      })
+      expect(parse("Smith, John, III")).toMatchObject({
+        givenName: "John",
+        familyName: "Smith",
+        suffix: "III",
+      })
+    })
+
+    it("recognizes a suffix in any case, with or without a period", () => {
+      for (const suffix of ["Jr", "Jr.", "jr", "JR."]) {
+        expect(parse(`John Smith ${suffix}`)).toMatchObject({ familyName: "Smith", suffix })
+      }
+    })
+
+    it("reads a suffix after a given name alone", () => {
+      expect(parse("John III")).toMatchObject({
+        givenName: "John",
+        familyName: null,
+        suffix: "III",
+      })
+    })
+
+    it("reads a suffix after an initial and a family name", () => {
+      expect(parse("J. Smith III")).toMatchObject({
+        givenName: null,
+        familyName: "Smith",
+        suffix: "III",
+        gender: null,
+      })
+    })
+
+    it("recognizes the suffixes of a locale in a name of another script", () => {
+      expect(parse("Иван Петров III")).toMatchObject({
+        givenName: "Иван",
+        familyName: "Петров",
+        suffix: "III",
+      })
+    })
+
+    it("gives no evidence", () => {
+      expect(parse("Qwerty Smith Jr.")).toEqual(parse(""))
+      expect(parse("Alex Smith Jr.")).toMatchObject({ suffix: "Jr.", gender: null })
+    })
+
+    it("returns no suffix when nothing else is recognized", () => {
+      for (const input of ["J. III", "Иван Мария III"]) {
+        expect(parse(input)).toEqual(parse(""))
+      }
+      // The readings agree only on the gender.
+      expect(parse("Роман Иван III")).toMatchObject({
+        givenName: null,
+        familyName: null,
+        suffix: "III",
+        gender: "male",
+      })
+    })
+
+    it("recognizes no suffix without a locale that lists it", () => {
+      expect(parseNameWith([cyrillic], "Иван Петров Jr.")).toEqual(parse(""))
     })
   })
 
@@ -439,6 +515,7 @@ describe("parseNameWith", () => {
         familyName: null,
         middleName: null,
         patronymic: null,
+        suffix: null,
         gender: null,
         genderConfidence: null,
       })

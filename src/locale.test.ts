@@ -6,11 +6,21 @@ function define(patterns: string[]) {
   return defineLocale({ script: /\p{Script=Latin}/u, patterns, analyzeWord: () => ({}) })
 }
 
+function defineSuffix(suffix: string) {
+  return defineLocale({
+    script: /\p{Script=Latin}/u,
+    patterns: ["G"],
+    suffixes: [suffix],
+    analyzeWord: () => ({}),
+  })
+}
+
 describe("defineLocale", () => {
   it("returns the locale", () => {
     const locale = {
       script: /\p{Script=Latin}/u,
       patterns: ["G", "GMMF", "F,GM"],
+      suffixes: ["jr", "iii"],
       analyzeWord: () => ({}),
     }
     expect(defineLocale(locale)).toBe(locale)
@@ -35,5 +45,14 @@ describe("defineLocale", () => {
     ["GPP", "more than one P"],
   ])("rejects the pattern %j", (pattern, reason) => {
     expect(() => define([pattern])).toThrow(reason)
+  })
+
+  it.each(["", "Jr", "jr.", "the third", "3rd"])("rejects the suffix %j", suffix => {
+    expect(() => defineSuffix(suffix)).toThrow("Invalid locale suffix")
+  })
+
+  it("reports the NFC requirement for a decomposed suffix", () => {
+    expect(() => defineSuffix("ju\u0301nior")).toThrow("in NFC")
+    expect(() => defineSuffix("j\u00fanior")).not.toThrow()
   })
 })

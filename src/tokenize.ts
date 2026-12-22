@@ -5,16 +5,23 @@ export interface Token {
   initial: boolean
 }
 
-/** The tokens of a name and the position of its comma. */
+/** The tokens of a name, the position of its comma, and its generational suffix. */
 export interface TokenizedName {
   tokens: Token[]
-  /** The number of tokens before the comma, or `null` without a comma. */
+  /** The number of tokens before the comma, or `null` without a comma; a comma that only sets off the suffix does not count. */
   comma: number | null
+  /** The generational suffix as written, such as `Jr.`, which is not among the tokens; `null` when absent. */
+  suffix: string | null
 }
 
 // Each part of a word starts with a letter, which combining marks may follow.
 const word = /^\p{L}[\p{L}\p{M}]*(?:['’\u2010\u2011-]\p{L}[\p{L}\p{M}]*)*$/u
 const initial = /^\p{L}\.?$/u
+
+/** Returns whether the text is a single word that can be a part of a name. */
+export function isWord(text: string): boolean {
+  return word.test(text)
+}
 
 const unicodeHyphen = /[\u2010\u2011]/u
 const unicodeHyphens = /[\u2010\u2011]/gu
@@ -30,22 +37,35 @@ export function normalizeHyphens(word: string): string {
 }
 
 /**
- * Splits a name into words and initials.
+ * Splits a name into words and initials, and takes off its generational suffix.
  *
  * Normalizes the input to NFC and collapses whitespace, and splits glued initials, such as `И.И.Иванов`, into separate tokens.
- * Returns `null` when the input is empty, has more than one comma, or contains a token that cannot be part of a name, such as a digit, an email address, or an abbreviation like `Jr.`: such input is not a plain personal name, and guessing at its parts would be unreliable.
+ * A suffix is a chunk of text between whitespace and commas that `isSuffix` accepts, after at least one other word, at the end of the name or before a comma: `John Smith Jr.`, `Smith, John, Jr.`, or `Smith Jr., John`.
+ * Returns `null` when the input is empty, has more than one suffix or more than one comma besides those that set off the suffix, or contains a token that cannot be part of a name, such as a digit, an email address, or an abbreviation like `Dr.`: such input is not a plain personal name, and guessing at its parts would be unreliable.
  */
-export function tokenizeName(input: string): TokenizedName | null {
-  const parts = input.normalize("NFC").split(",")
-  if (parts.length > 2) return null
+export function tokenizeName(
+  input: string,
+  isSuffix: (chunk: string) => boolean,
+): TokenizedName | null {
   const tokens: Token[] = []
   let comma: number | null = null
-  for (const [index, part] of parts.entries()) {
-    if (index === 1) {
+  let suffix: string | null = null
+  for (const [index, part] of input.normalize("NFC").split(",").entries()) {
+    const chunks = part.split(/\s+/u).filter(chunk => chunk)
+    // The first word of the input is a part of the name even when it looks like a suffix.
+    if (chunks.length > (index === 0 ? 1 : 0) && isSuffix(chunks.at(-1)!)) {
+      if (suffix !== null) return null
+      suffix = chunks.pop()!
+      // The commas around a suffix alone, as in `John Smith, Jr.`, do not separate parts of the name.
+      if (!chunks.length) continue
+      // A second suffix, as in `John Smith Jr III`, would be read as a family name.
+      if (isSuffix(chunks.at(-1)!)) return null
+    }
+    if (index > 0) {
+      if (comma !== null) return null
       comma = tokens.length
     }
-    for (const chunk of part.split(/\s+/u)) {
-      if (!chunk) continue
+    for (const chunk of chunks) {
       // A period ends an initial, so `И.И.Иванов` holds three tokens.
       for (const piece of chunk.match(/[^.]+\.?|\./gu) ?? []) {
         if (initial.test(piece)) {
@@ -60,5 +80,5 @@ export function tokenizeName(input: string): TokenizedName | null {
   }
   // A comma must separate two non-empty parts.
   if (comma === 0 || comma === tokens.length) return null
-  return tokens.length ? { tokens, comma } : null
+  return tokens.length ? { tokens, comma, suffix } : null
 }

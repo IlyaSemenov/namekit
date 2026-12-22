@@ -120,6 +120,7 @@ describe.each(["node", "bun"])("%s", runtime => {
         genderConfidence: "high",
       },
       gender: "male",
+      fullNames: ["William"],
     })
   })
 })

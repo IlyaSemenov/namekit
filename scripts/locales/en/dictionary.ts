@@ -45,21 +45,7 @@ export const dictionary: DictionarySource = {
     "US Social Security Administration data on given names of births since 1940 (public domain)",
   toKey: toEnglishKey,
   async loadNames() {
-    const dir = await downloadSsa()
-    const births = new Map<string, { m: number; f: number }>()
-    for (const file of await readdir(dir)) {
-      const year = /^yob(\d{4})\.txt$/u.exec(file)?.[1]
-      if (!year || Number(year) < ssaFirstYear) continue
-      const text = await readFile(join(dir, file), "utf8")
-      for (const line of text.trim().split(/\r?\n/u)) {
-        const [name, sex, count] = line.split(",")
-        const key = toEnglishKey(name!)
-        if (ssaPlaceholders.has(key)) continue
-        const entry = births.get(key) ?? { m: 0, f: 0 }
-        entry[sex === "M" ? "m" : "f"] += Number(count)
-        births.set(key, entry)
-      }
-    }
+    const births = await loadBirths()
     const names = new Map<string, GenderCode>()
     const ranked = [...births].sort(
       ([keyA, a], [keyB, b]) => b.m + b.f - (a.m + a.f) || keyA.localeCompare(keyB),
@@ -73,6 +59,29 @@ export const dictionary: DictionarySource = {
     }
     return names
   },
+  async loadFrequencies() {
+    return new Map([...(await loadBirths())].map(([key, { m, f }]) => [key, m + f]))
+  },
+}
+
+/** Returns the births of each sex since `ssaFirstYear` by name key, without the placeholders. */
+async function loadBirths(): Promise<Map<string, { m: number; f: number }>> {
+  const dir = await downloadSsa()
+  const births = new Map<string, { m: number; f: number }>()
+  for (const file of await readdir(dir)) {
+    const year = /^yob(\d{4})\.txt$/u.exec(file)?.[1]
+    if (!year || Number(year) < ssaFirstYear) continue
+    const text = await readFile(join(dir, file), "utf8")
+    for (const line of text.trim().split(/\r?\n/u)) {
+      const [name, sex, count] = line.split(",")
+      const key = toEnglishKey(name!)
+      if (ssaPlaceholders.has(key)) continue
+      const entry = births.get(key) ?? { m: 0, f: 0 }
+      entry[sex === "M" ? "m" : "f"] += Number(count)
+      births.set(key, entry)
+    }
+  }
+  return births
 }
 
 /** Downloads and unpacks the pinned SSA archive into the cache, once, and returns its directory. */

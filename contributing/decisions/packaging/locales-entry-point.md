@@ -1,9 +1,9 @@
 # Locales entry point
 
 The package has two entry points.
-`namekit` exports the parser, `defineLocale`, and the public types.
-`namekit/locales` exports the built-in locales.
-It also exports `Gender`, `Locale`, and `WordEvidence`, so that a consumer that imports only this entry point can name these types in its declarations.
+`namekit` exports the functions of the API, such as `createParser` and `createVariantLookup`, and the public types.
+`namekit/locales` exports the built-in locales and name variants, such as `en` and `enVariants`.
+It also exports the types that these values reference, such as `Locale` and `NameVariants`, so that a consumer that imports only this entry point can name these types in its declarations.
 
 ```ts
 import { createParser } from "namekit"

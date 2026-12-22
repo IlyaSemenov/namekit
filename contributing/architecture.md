@@ -8,14 +8,16 @@ The core knows no language: locales supply the evidence and the accepted name or
 - `src/tokenize.ts`: normalizes the input to NFC and splits it into words, initials, and the position of a comma; rejects input that is not a plain personal name.
 - `src/parser.ts`: the core algorithm, `createParser`, and the result types.
 - `src/locale.ts`: the `Locale` interface, the extension point for languages, and `defineLocale`, which checks the patterns of a locale.
-- `src/locales/index.ts`: the built-in locales, the entry point `namekit/locales`; `src/index.ts` is the entry point `namekit` of the rest of the public API.
-- `src/locales/<locale>/`: a locale: `locale.ts` defines it and exports it under the name of its directory, such as `ru`, `rules.ts` holds its morphology and key normalization, and `names.generated.ts` is its generated given-name dictionary.
+- `src/variants.ts`: `createVariantLookup`, which finds the full names, short forms, and spellings of a given name, and the `VariantDictionary` interface, its extension point for languages.
+- `src/locales/index.ts`: the built-in locales and name variants, the entry point `namekit/locales`; `src/index.ts` is the entry point `namekit` of the rest of the public API.
+- `src/locales/<locale>/`: a locale: `locale.ts` defines it and exports it under the name of its directory, such as `ru`, `rules.ts` holds its morphology and key normalization, `names.generated.ts` is its generated given-name dictionary, and `variants.ts`, when the locale has name variants, exports them from `variants.generated.ts`, such as `enVariants`.
 - `src/dictionary.ts`: builds a lookup from the generated lists of a dictionary.
+- `src/variant-dictionary.ts`: builds a `VariantDictionary` from a generated list of name variants.
 - `scripts/locales/<locale>/`: the tooling of a locale, which is not part of the package: the sources of its dictionary and the samples of its evaluation.
 
 A module generated from other files has the suffix `.generated`, so that every other module is edited by hand.
 
-Locales depend on the core types and `src/dictionary.ts`; the core never imports a locale.
+Locales depend on the core types, `src/dictionary.ts`, and `src/variant-dictionary.ts`; the core never imports a locale.
 
 ## Parsing
 
@@ -49,10 +51,23 @@ Change the weights only together with the tests of `src/parser.test.ts` that cov
 `scripts/build-dictionaries.ts` generates `src/locales/<locale>/names.generated.ts` as three `|`-separated lists of keys, male, female, and unisex, in the form of `Locale`'s key normalization, such as lowercase with `ё` spelled as `е` for Russian.
 [Regenerating dictionaries](development/dictionaries.md) describes the sources and how to update them, and [given-name sources](decisions/data/given-name-sources.md) weighs the rejected ones.
 
+## Name variants
+
+A name variant is a directed relation between a full name and a short form, or a symmetric one between two spellings.
+The parser does not use the variants, and a lookup does not use the parser or its dictionaries.
+
+`scripts/build-dictionaries.ts` generates `src/locales/<locale>/variants.generated.ts` from the curated list of the locale.
+Each entry holds one full name or spelling with all its spellings and short forms, and the entries go from the most to the least frequent name; the lookup derives the full names of a short form from them, so that they come in the same order.
+With several dictionaries, the lookup joins their lists in the order of the dictionaries, without sorting them again.
+The build rejects a pair of names related in two ways, so that a dictionary returns a variant in one list only.
+
+[Name variant lookup](decisions/api/name-variants.md) weighs other forms of the API, and [name variant sources](decisions/data/name-variant-sources.md) the sources of the data.
+
 ## Bundle size
 
 The built-in locales have an entry point of their own, `namekit/locales`, and a tree-shaking bundler includes only the locales that a consumer imports.
 This requires that no module runs code with possible side effects at load: a locale marks the calls that build its dictionary and the call of `defineLocale` with `/* @__PURE__ */`, so that a bundler drops them with an unused locale.
+The variants of a locale are an export of their own, apart from the locale, because a bundler cannot drop a part of an object: a consumer that only parses names must not get them in its bundle.
 
 The package has no default parser: a consumer passes the locales to `createParser`, as [explicit locales](decisions/api/explicit-locales.md) explains.
 

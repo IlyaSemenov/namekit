@@ -13,6 +13,8 @@ export interface DictionarySource {
    * With `refresh`, updates the committed snapshots of online sources before reading them.
    */
   loadNames(options: { refresh: boolean }): Promise<Map<string, GenderCode>>
+  /** Returns how common the full names are, by key, to order the name variants; required for a locale with `curated-variants.txt`. */
+  loadFrequencies?(): Promise<ReadonlyMap<string, number>>
 }
 
 /** Adds a name to a dictionary; a key that gets several genders becomes unisex. */

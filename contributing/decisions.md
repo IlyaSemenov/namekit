@@ -5,10 +5,12 @@
 - [Explicit locales](decisions/api/explicit-locales.md): every consumer passes its locales to `createParser`, rather than using ready-made functions with an opinionated set of locales.
 - [Gender confidence levels](decisions/api/gender-confidence.md): `high` and `medium` by the number of parts that imply the gender, rather than a single confidence, probabilities, a `low` level, or a list of the parts.
 - [Known-name evidence](decisions/api/known-evidence.md): `WordEvidence.known` marks a family name or patronymic known as a name, which outweighs the form of a word next to a known given name, rather than in every reading or by dropping the family name form in the locale.
+- [Name variant lookup](decisions/api/name-variants.md): direct relations in three lists, from variants exported apart from the locales, rather than a flat list, short forms of the same full name, or variants as a part of a locale.
 
 ## Data
 
 - [Given-name sources](decisions/data/given-name-sources.md): Wikidata and SSA with curated lists, rather than OpenCorpora, russiannames, petrovich, natasha, or BenchCommons.
+- [Name variant sources](decisions/data/name-variant-sources.md): a list curated by the authors, rather than carltonnorthern/nicknames, common_nickname_csv, Wiktionary, or Wikidata.
 
 ## Packaging
 

@@ -1,0 +1,558 @@
+# Hand-picked variants of the common given names of the US.
+# Each line lists the spellings of one full name, then, after a colon, the short forms that people with any of these spellings go by, from the most to the least common.
+# A line without a colon only relates spellings, of a full name or of a short form, without sharing their short forms.
+# A name can be on several lines, and a short form on one line can be a full name on another.
+# The build orders the spellings and the full names of a short form by the frequency of US births, so their order here does not matter.
+# Leave out archaic short forms, equivalents in other languages, such as `Ivan` for `John`, and counterparts of the other gender, such as `Roberta` for `Robert`.
+
+Abby, Abbie, Abbey
+Abigail, Abbigail, Abigale: Abby, Abbie, Abbey, Gail
+Abraham: Abe
+Addie, Addy
+Addison, Addyson, Adison: Addie, Addy
+Adelaide: Addie, Addy
+Adeline, Adelyn: Addie, Addy
+Adriana, Adrianna
+Adrienne, Adrianne
+Agnes: Aggie
+Aidan, Aiden, Ayden, Aden
+Alan, Allen, Allan: Al
+Albert: Al, Bert, Bertie
+Alberto: Beto
+Alejandra: Alex, Ale
+Alejandro: Alex
+Alexa: Lexi, Alex, Lexie
+Alexander: Alex, Xander, Zander, Lex, Sandy
+Alexandra: Alex, Lexi, Allie, Ali, Lexie, Ally, Sandy, Sasha
+Alexandria: Alex, Lexi, Allie, Ali, Lexie, Ally
+Alexis: Alex, Lexi, Lexie
+Alfonso, Alfonzo, Alphonso: Al
+Alfred: Al, Fred, Alfie
+Alicia, Alisha, Alecia
+Allie, Ally, Ali
+Allison, Alison, Allyson, Alyson: Allie, Ali, Ally
+Alvin: Al
+Alyssa, Alissa: Ally
+Amanda: Mandy, Mandi
+Amelia: Millie, Amy
+Amy, Aimee
+Anastasia: Stacy, Stasia, Ana
+Andi, Andie
+Andrea: Andi, Andie, Drea
+Andrew: Andy, Drew
+Angela: Angie
+Angelica, Anjelica: Angie
+Angelina: Angie, Lina
+Ann, Anne: Annie, Nan
+Anna, Ana: Annie
+Annabelle, Annabel, Anabelle: Anna, Belle, Annie
+Annette: Annie, Nettie
+Anthony, Antony: Tony
+Antoinette: Toni, Nettie
+Antonia: Toni
+Antonio: Tony
+Archibald: Archie
+Arnold: Arnie
+Arthur: Art, Artie
+Asher: Ash
+Ashley, Ashleigh, Ashlee, Ashlie: Ash
+Ashton: Ash
+Augustine: Gus, Augie
+Augustus: Gus, Augie
+Austin, Austen
+Barbara, Barbra: Barb, Barbie, Babs
+Bartholomew: Bart
+Beatrice: Bea, Trixie
+Benedict: Ben
+Benjamin: Ben, Benny, Benji
+Bennett: Ben
+Bernadette: Bernie
+Bernard: Bernie
+Bertha: Bertie
+Bertram: Bert
+Bertrand: Bert
+Beverly, Beverley: Bev
+Billy, Billie
+Bobby, Bobbie
+Bradford: Brad
+Bradley, Bradly: Brad
+Brandon, Branden
+Brandy, Brandi, Brandie
+Brendan, Brenden, Brendon
+Brian, Bryan
+Brianna, Briana, Breanna, Breana, Bryanna: Bri
+Bridget, Bridgette, Bridgett
+Brittany, Brittney, Britney: Britt
+Brooke, Brook
+Brooklyn, Brooklynn: Brooke
+Caden, Kaden, Cayden, Kayden, Kaiden
+Caitlin, Caitlyn, Kaitlyn, Kaitlin, Katelyn, Katelynn: Katie, Kate, Kait, Cait, Katy
+Caleb, Kaleb
+Calvin: Cal
+Cameron, Kameron, Camron: Cam
+Camilla, Camila: Millie, Cammie
+Candace, Candice, Candis: Candy
+Carl, Karl
+Carla, Karla
+Carly, Carley, Carlie, Karly
+Carol, Carole
+Caroline: Carrie, Carol
+Carolyn, Carolynn: Carol, Lynn
+Carrie, Kari, Carie
+Casey, Kasey, Kacey
+Cassandra, Kassandra, Casandra: Cassie, Cass
+Catherine, Cathryn, Catharine: Cathy, Kate, Cate, Katie, Cath, Kathy, Cathie, Katy
+Cathy, Kathy, Cathie, Kathie
+Cecilia, Cecelia: Cece, Celia
+Charles: Charlie, Chuck, Chas, Chaz, Charley, Chip
+Charlie, Charley
+Charlotte: Charlie, Lottie, Char
+Chelsea, Chelsey, Chelsie
+Cheryl, Sheryl
+Chester: Chet
+Chloe, Khloe
+Chris, Kris
+Chrissy, Krissy
+Christian, Cristian, Kristian: Chris
+Christina, Kristina, Cristina: Tina, Chris, Christy, Chrissy, Kris, Kristy, Krissy, Kristi, Christie, Christi, Kristie
+Christine, Kristine: Chris, Christy, Chrissy, Tina, Kris, Kristy, Krissy, Christie, Kristi, Christi, Kristie
+Christopher, Kristopher, Cristopher, Kristofer: Chris, Topher, Kris, Kit
+Christy, Kristy, Kristi, Christie, Christi, Kristie
+Cindy, Cindi, Cyndi
+Claire, Clare, Clair
+Clayton: Clay
+Clifford: Cliff
+Clifton: Cliff
+Clinton: Clint
+Colin, Collin
+Colton, Colten, Kolton: Colt
+Connor, Conner, Conor
+Constance: Connie
+Cordelia: Delia
+Corey, Cory, Kory
+Cornelius: Neil
+Courtney, Kourtney
+Crystal, Krystal, Kristal
+Curtis, Kurtis: Curt, Kurt
+Cynthia: Cindy, Cindi, Cyndi
+Cyrus: Cy
+Daniel: Dan, Danny, Dannie
+Daniela, Daniella: Dani
+Danielle: Dani
+Danny, Dannie
+Darrell, Darryl, Daryl, Darrel
+Davey, Davy
+David: Dave, Davey, Davy
+Debbie, Debby, Debi
+Deborah, Debra, Debora: Debbie, Deb, Debby, Debi
+Delbert: Del, Bert
+Dennis, Denis: Denny
+Derek, Derrick, Derick, Dereck
+Desiree: Desi
+Desmond: Des, Dez
+Devin, Devon, Devan
+Dexter: Dex
+Diana, Dianna: Di
+Diane, Dianne: Di
+Dolores, Delores: Dolly, Lola
+Dominic, Dominick: Dom, Nick
+Donald: Don, Donnie, Donny
+Donnie, Donny
+Dorothea: Dottie, Dot, Thea
+Dorothy: Dottie, Dot, Dolly
+Douglas, Douglass: Doug
+Dustin: Dusty
+Dwayne, Duane, Dwain
+Dylan, Dillon, Dillan
+Earl, Earle
+Eddie, Eddy
+Edgar: Ed, Eddie, Eddy
+Edith: Edie
+Edmund: Ed, Eddie, Ned
+Eduardo: Eddie, Lalo
+Edward: Ed, Eddie, Ted, Teddy, Ned, Eddy
+Edwin: Ed, Eddie, Eddy
+Eileen, Aileen, Ilene
+Eleanor, Eleanore, Elinor: Ellie, Nora, Nell, Nellie, Norah
+Elena: Lena
+Eliana: Ellie
+Elias: Eli
+Elijah: Eli
+Elise, Elyse
+Eliza: Liza, Lizzie
+Elizabeth, Elisabeth: Liz, Beth, Betty, Lizzie, Betsy, Libby, Eliza, Lizzy, Bess, Bessie, Liza
+Ella: Ellie
+Ellen: Ellie, Nell, Nellie
+Elliot, Elliott, Eliot
+Emily, Emilee, Emilie: Em, Emmy, Millie
+Emma: Em, Emmy
+Emmanuel, Emanuel: Manny
+Eric, Erik, Erick
+Erica, Erika, Ericka
+Erin, Eryn
+Ernest, Earnest: Ernie
+Estella: Stella
+Estelle: Stella
+Esther, Ester
+Eugene: Gene
+Eugenia: Genie
+Eva: Evie
+Evangeline: Evie, Eva
+Evelyn, Evelynn: Evie, Eve
+Ezekiel: Zeke
+Faye, Fay
+Felicia, Phylicia
+Fernando: Nando
+Florence: Flo
+Frances: Fran, Frannie, Frankie, Francie
+Francesca: Fran, Frankie
+Francis: Frank, Frankie, Fran
+Francisco: Paco, Pancho, Cisco
+Frank: Frankie
+Franklin: Frank, Frankie
+Freddie, Freddy
+Frederick, Fredrick, Frederic, Fredric: Fred, Freddie, Freddy
+Gabby, Gabi
+Gabriel: Gabe
+Gabriella, Gabriela: Gabby, Gabi
+Gabrielle: Gabby, Gabi
+Gail, Gayle, Gale
+Garrett, Garret, Garett
+Genevieve: Gen, Genny
+Geoffrey: Geoff
+George: Georgie
+Georgia: Georgie
+Georgina: Georgie, Gina
+Gerald, Jerald: Jerry, Gerry
+Geraldine: Gerry, Geri
+Gerard: Gerry, Jerry
+Gertrude: Trudy, Gertie
+Gilbert: Gil, Bert
+Giovanni: Gio
+Glenn, Glen
+Gordon: Gordy
+Grace: Gracie
+Graham, Graeme
+Grayson, Greyson
+Greg, Gregg
+Gregory, Greggory: Greg, Gregg
+Guadalupe: Lupe
+Guillermo: Memo
+Gustavo: Gus
+Gwendolyn: Gwen, Wendy
+Hailey, Haley, Hayley, Haylee, Hailee, Haleigh
+Hannah, Hanna
+Harold: Harry, Hal
+Harriet, Harriett: Hattie
+Harrison: Harry
+Harvey: Harv
+Henrietta: Etta, Hettie
+Henry: Hank, Harry, Hal
+Herbert: Herb, Bert, Herbie
+Hillary, Hilary
+Howard: Howie
+Hubert: Bert
+Ignacio: Nacho
+Irving, Irvin: Irv
+Isaac, Issac: Ike
+Isabel, Isabelle, Isobel: Izzy, Bella, Belle
+Isabella: Bella, Izzy, Belle
+Isaiah, Isiah, Izaiah
+Jackson, Jaxon, Jaxson: Jax
+Jackson: Jack
+Jaclyn, Jacklyn: Jackie
+Jacob, Jakob: Jake
+Jacqueline, Jacquelyn: Jackie, Jacqui
+Jaden, Jayden, Jaiden, Jadon
+James: Jim, Jimmy, Jamie, Jimmie
+Jamie, Jaime, Jayme
+Jane: Janie
+Janet: Jan
+Janice, Janis: Jan
+Jared, Jarod, Jarrod, Jerrod, Jered
+Jasmine, Jasmin, Jazmin, Jazmine: Jazz
+Jason, Jayson: Jay
+Jean, Jeanne: Jeannie
+Jeanette, Jeannette: Jean, Jeannie
+Jeff, Geoff
+Jefferson: Jeff
+Jeffrey, Geoffrey
+Jeffrey, Jeffery, Jeffry: Jeff
+Jen, Jenn
+Jennifer, Jenifer: Jen, Jenny, Jenn, Jennie, Jenni
+Jenny, Jennie, Jenni
+Jeremiah: Jerry
+Jerome: Jerry
+Jerry, Gerry
+Jesse: Jess
+Jessica, Jesica: Jess, Jessie
+Jesus: Chuy
+Jillian, Gillian: Jill
+Jimmy, Jimmie
+Joan: Joanie
+Joanna: Jo
+Joanne, Joann: Jo
+Jocelyn, Joselyn, Joslyn: Joss
+Johanna: Jo
+John, Jon
+John: Johnny, Jack, Johnnie, Jonny
+Johnny, Johnnie, Jonny
+Jonathan, Johnathan, Jonathon, Johnathon: Jon, Jonny
+Jordan, Jordyn, Jorden
+Jose: Pepe
+Josefina: Josie
+Joseph: Joe, Joey
+Josephine: Josie, Jo
+Joshua: Josh
+Judith: Judy, Judi
+Judy, Judi
+Julia: Julie, Jules
+Julian: Jules
+Juliana, Julianna: Julie, Jules
+Julianne: Julie, Jules
+Juliet, Juliette: Jules
+Kait, Cait
+Karen, Karin, Caren
+Kate, Cate
+Katherine, Catherine
+Katherine, Kathryn, Katharine, Kathrine: Kathy, Kate, Katie, Kat, Kay, Kathie, Katy
+Kathleen, Cathleen: Kathy, Katie, Kate, Cathy, Kathie, Katy, Cathie
+Katie, Katy
+Katrina, Catrina: Trina, Kat
+Kayla, Kaila
+Kaylee, Kayleigh, Kailey, Kaylie, Kaley
+Kelly, Kelley, Kelli, Kellie
+Kelsey, Kelsie
+Kenneth: Ken, Kenny
+Kimberly, Kimberley, Kimberlee: Kim, Kimmy
+Kristen, Kristin, Christen: Kris, Kristy, Krissy, Kristi, Kristie
+Kurt, Curt
+Kylie, Kylee, Kyleigh
+Lacey, Lacy
+Laura: Laurie, Lori, Lorie
+Laurie, Lori, Lorie
+Lawrence, Laurence: Larry
+Leah, Lea
+Leland: Lee
+Lenny, Lennie
+Leonard: Len, Lenny, Lennie
+Leonardo: Leo
+Leopold: Leo
+Leroy: Roy
+Leslie, Lesley: Les
+Lester: Les
+Lexi, Lexie
+Lillian, Lilian: Lily, Lil, Lilly, Lillie
+Lily, Lilly, Lillie
+Lincoln: Linc
+Linda, Lynda: Lindy
+Lindsay, Lindsey, Lyndsey, Linsey
+Lizzie, Lizzy
+Loretta: Etta
+Lorraine, Loraine: Lori, Lorie
+Louis, Lewis: Lou, Louie
+Louise: Lou
+Lucas, Lukas: Luke
+Lucia: Lucy
+Lucille: Lucy
+Lucinda: Lucy, Cindy
+Lynn, Lynne, Lyn
+Mackenzie, Mckenzie, Makenzie: Kenzie
+Maddie, Maddy
+Madeline, Madeleine, Madelyn, Madelynn, Madilyn: Maddie, Maddy
+Madison, Madisyn, Maddison: Maddie, Maddy
+Magdalena: Lena, Maggie
+Makayla, Mikayla, Michaela, Mckayla: Kayla
+Mandy, Mandi
+Manuel: Manny
+Marcia, Marsha
+Marcus, Markus: Marc
+Margaret: Maggie, Peggy, Meg, Marge, Margie, Peg, Madge
+Margarita: Rita
+Margo, Margot
+Marguerite: Maggie
+Marian, Marion
+Marissa, Marisa
+Marjorie, Margery, Marjory: Marge, Margie
+Mark, Marc
+Martin: Marty
+Martina: Tina
+Marvin: Marv
+Mary: Molly, Mollie
+Maryann, Maryanne, Marianne
+Matilda: Tilly, Tillie, Mattie
+Matthew, Mathew: Matt
+Maurice: Mo
+Maximilian: Max
+Maxine: Max
+Maxwell: Max
+Megan, Meghan, Meagan, Meaghan: Meg
+Melanie: Mel
+Melinda: Mindy, Mel
+Melissa: Missy, Mel
+Melvin: Mel
+Michael, Micheal: Mike, Mikey, Mick, Mickey
+Michelle, Michele: Shelly, Shelley, Chelle
+Mildred: Millie
+Millicent: Millie
+Milton: Milt
+Mitchell, Mitchel: Mitch
+Mohammed, Muhammad, Mohamed, Mohammad: Mo
+Molly, Mollie
+Monica, Monika
+Montgomery: Monty
+Morris: Morrie, Moe
+Nancy: Nan
+Natalia: Talia, Nat
+Natalie, Nataly, Nathalie: Nat
+Natasha: Tasha
+Nathan: Nate, Nat
+Nathaniel, Nathanael, Nathanial: Nate, Nathan, Nat
+Neil, Neal
+Nicholas, Nicolas, Nickolas, Nikolas: Nick, Nicky, Nico
+Nicky, Nikki, Nicki
+Nicole, Nichole: Nikki, Nicki, Nicky
+Nora, Norah
+Norbert: Bert, Norb
+Norman: Norm
+Oliver: Ollie
+Olivia: Liv, Livvy
+Oswald: Ozzie
+Pamela, Pamala: Pam
+Patricia: Pat, Patty, Tricia, Trish, Patti, Patsy, Trisha, Pattie
+Patrick: Pat, Paddy
+Patty, Patti, Pattie
+Paul: Paulie
+Pauline: Polly
+Penelope: Penny
+Peter: Pete
+Peyton, Payton
+Philip, Phillip: Phil
+Philippa: Pippa
+Priscilla: Cilla
+Quentin, Quinton, Quintin
+Rachel, Rachael: Rach
+Rafael, Raphael: Rafa
+Randall, Randal: Randy
+Randolph: Randy
+Raymond: Ray
+Reagan, Regan
+Rebecca, Rebekah, Rebeca: Becky, Becca
+Reese, Reece
+Regina: Gina
+Reginald: Reggie, Reg
+Rhonda, Ronda
+Ricardo: Ricky, Rick, Rickey
+Richard: Rick, Rich, Dick, Ricky, Richie, Rickey, Rickie
+Ricky, Rickey, Rickie
+Riley, Rylee, Ryleigh, Rylie, Reilly
+Robbie, Robby
+Robert: Bob, Rob, Bobby, Robbie, Robby, Bert
+Roberta: Bobbie
+Roberto: Beto
+Robin, Robyn
+Roderick: Rod, Roddy
+Rodney: Rod
+Rodolfo: Rudy
+Roger, Rodger
+Ronald: Ron, Ronnie, Ronny
+Ronnie, Ronny
+Rosa: Rosie
+Rosalie: Rose, Rosie
+Rosalind: Roz
+Rosalyn: Roz
+Rose: Rosie
+Rosemary, Rosemarie: Rose, Rosie
+Roslyn: Roz
+Roxanne, Roxane: Roxy, Roxie
+Roxy, Roxie
+Rudolph: Rudy
+Russell, Russel: Russ, Rusty
+Sabrina: Brina
+Sally, Sallie
+Samantha: Sam, Sammie, Sammy
+Sammy, Sammie
+Samuel: Sam, Sammy
+Sandra: Sandy, Sandi
+Sandy, Sandi
+Santiago: Santi
+Sarah, Sara: Sadie, Sally, Sallie
+Savannah, Savanna
+Sean, Shawn, Shaun
+Sebastian: Seb
+Selena, Selina, Celina
+Sharon, Sharron
+Sheila, Shelia
+Sheldon: Shel
+Shelly, Shelley
+Sherry, Sherri, Sheri, Cheri
+Shirley: Shirl
+Sierra, Cierra
+Silas: Si
+Solomon: Sol
+Sonia, Sonya, Sonja
+Sophia, Sofia: Sophie, Sofie
+Sophie, Sofie
+Spencer, Spenser: Spence
+Stacy, Stacey, Staci, Stacie
+Stanley: Stan
+Stephan, Stefan
+Stephanie, Stefanie, Stephany: Steph, Stephie
+Stephen, Steven: Steve, Stevie
+Stuart, Stewart: Stu
+Susan: Sue, Susie, Suzy, Suzie
+Susanna, Susannah, Suzanna: Sue, Susie, Suzy, Suzie
+Susie, Suzy, Suzie
+Suzanne, Susanne: Sue, Suzy, Susie, Suzie
+Sydney, Sidney: Syd, Sid
+Sylvester: Sly
+Tabitha, Tabatha: Tabby
+Tamara, Tamera: Tammy, Tami, Tammie
+Tammy, Tami, Tammie
+Tanya, Tania
+Tatiana, Tatyana: Tati
+Taylor, Tayler: Tay
+Teresa, Theresa: Terri, Terry, Tess, Teri, Tessa
+Terrence, Terrance, Terence: Terry
+Terry, Terri, Teri
+Thaddeus: Thad, Tad
+Theodora: Thea, Dora
+Theodore: Ted, Teddy, Theo
+Thomas: Tom, Tommy, Thom
+Tiffany: Tiff
+Tilly, Tillie
+Timothy: Tim, Timmy
+Tobias: Toby
+Tracy, Tracey, Traci, Tracie
+Trevor: Trev
+Tristan, Tristen, Tristin
+Tyler: Ty
+Tyrone: Ty
+Tyson: Ty
+Valentina: Val
+Valeria: Val
+Valerie, Valarie: Val
+Vanessa: Nessa
+Vernon: Vern
+Veronica: Ronnie, Roni
+Vicky, Vicki, Vickie
+Victor: Vic
+Victoria: Vicky, Tori, Vicki, Vickie
+Vincent: Vince, Vinny, Vinnie
+Vinny, Vinnie
+Virginia: Ginny, Ginger
+Vivian, Vivien: Viv
+Vivienne: Viv
+Wallace: Wally
+Walter: Walt, Wally
+Wesley, Westley: Wes
+Whitney: Whit
+Willard: Will, Willie, Willy
+William: Bill, Will, Billy, Willie, Willy
+Willie, Willy
+Winifred: Winnie
+Woodrow: Woody
+Zach, Zack, Zac
+Zachariah, Zechariah: Zach, Zack, Zac
+Zachary, Zachery, Zackary: Zach, Zack, Zac
+Zoe, Zoey, Zoie

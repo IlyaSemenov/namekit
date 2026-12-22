@@ -20,7 +20,7 @@ Run a script below with `bun run <script>`.
 - `lint`: lints and formats the code, fixing what it can.
 - `build`: builds the package into `dist/`.
 - `test:package`: builds the package and tests it as a consumer installs it.
-- `dictionaries`: regenerates the given-name dictionaries, as [Dictionaries](contributing/development/dictionaries.md) describes.
+- `dictionaries`: regenerates the given-name dictionaries and the name variants, as [Dictionaries](contributing/development/dictionaries.md) describes.
 - `evaluate`: measures the accuracy of the parser on real names.
 - `bench`: builds the package and measures the speed of the parser, as [Benchmarks](contributing/development/benchmarks.md) describes.
 
@@ -34,7 +34,7 @@ Run a script below with `bun run <script>`.
   - [Testing](contributing/conventions/testing.md): where to place tests and how to write them.
   - [Supported versions](contributing/conventions/supported-versions.md): how to change the supported versions of TypeScript and the runtimes.
 - Development:
-  - [Dictionaries](contributing/development/dictionaries.md): how to regenerate, curate, and evaluate the given-name dictionaries.
+  - [Dictionaries](contributing/development/dictionaries.md): how to regenerate, curate, and evaluate the given-name dictionaries, and how to curate name variants.
   - [Benchmarks](contributing/development/benchmarks.md): how to measure the speed of the parser.
 - [Decisions](contributing/decisions.md): trade-offs between designs, to weigh before proposing another design.
 - [Backlog](backlog.md): work to do, ideas, and questions to research.

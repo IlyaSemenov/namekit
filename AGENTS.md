@@ -2,7 +2,7 @@
 
 ## Overview
 
-namekit parses a free-form personal name into its given name, family name, and patronymic, and infers its grammatical gender, offline and synchronously.
+namekit parses a free-form personal name into its given name, family name, and patronymic, infers its grammatical gender, and finds variants of a given name, offline and synchronously.
 
 Read [README.md](README.md) completely before changing the public API, package behavior, supported runtimes, or user documentation.
 

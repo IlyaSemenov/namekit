@@ -4,6 +4,8 @@ Each locale keeps the tooling of its dictionary and evaluation in `scripts/local
 
 - `dictionary.ts` exports `dictionary`, the `DictionarySource` of `scripts/lib/dictionary.ts`: how to load the source names and how to normalize a name to a key.
 - `curated-given-names.txt` corrects the dictionary built from the source data: it adds names that the dictionary lacks and replaces genders that the source states wrongly.
+- `curated-variants.txt`, when the locale has name variants, lists the spellings of names and their short forms.
+  Such a locale also needs `loadFrequencies` in its `DictionarySource`.
 - `evaluation.ts` exports `evaluation`, the `EvaluationSetup` of `scripts/lib/evaluation.ts`: how to find the family name in a label, and in which forms the names are written, such as family name first or with initials.
 - `people.rq` selects people from Wikidata for the evaluation, and `people.csv` is its committed snapshot.
 - A locale may also keep the sources of its dictionary here, such as `ru/given-names.rq` and its committed snapshot `ru/given-names.csv`.
@@ -12,8 +14,10 @@ The scripts process every directory of `scripts/locales/`, so a new locale needs
 
 ## Regenerating dictionaries
 
-Run `bun run dictionaries` after changing the sources or the curated list of a locale, or `scripts/build-dictionaries.ts`.
-It writes `src/locales/<locale>/names.generated.ts` and prints the number of names of each gender; never edit these files by hand.
+Run `bun run dictionaries` after changing the sources or a curated list of a locale, or `scripts/build-dictionaries.ts`.
+It writes `src/locales/<locale>/names.generated.ts` and prints the number of names of each gender.
+For a locale with `curated-variants.txt`, it also writes `variants.generated.ts` beside it and prints the number of full names and spellings in it.
+Never edit the generated files by hand.
 
 The current sources:
 
@@ -29,9 +33,21 @@ Run `bun run dictionaries --refresh` to query online sources again and update th
 - Mark a name `u` when it is common for both genders; namekit then returns no gender for it alone.
 - Remove an entry that the script reports as repeating the source data.
 
+## Curating name variants
+
+The header of `curated-variants.txt` describes its format.
+
+- Prefer precision to coverage: add a short form only when people with the full name commonly go by it today.
+- Order short forms by how common they are for the full name, by judgment.
+  Do not take the order from the frequencies of births: they count the names registered at birth, where `Bobby` is more frequent than `Bob`, and `Bob` than `Rob`.
+- Relate names as spellings only when they are pronounced alike: `Alexandra` and `Alexandria` are different names.
+- When adding a spelling of a short form, such as `Katy` for `Katie`, also add it to the full names that it is short for: the build does not derive this, because it would relate `John` to `Jonathan` through `Jon`.
+- Relate names that differ only in spelling on a line without a colon when they do not share all their short forms, such as `Jeffrey, Geoffrey`.
+- Do not copy names from a source that [name variant sources](../decisions/data/name-variant-sources.md) rejects.
+
 ## Evaluating
 
-Run `bun run evaluate` after changing the dictionaries or the parsing algorithm, and compare its output with the [last results](#last-results).
+Run `bun run evaluate` after changing the given-name dictionaries or the parsing algorithm, and compare its output with the [last results](#last-results).
 It writes the names of people from Wikidata in each form of the locale and parses them with a parser of the locale alone.
 These people are other Wikidata items than the given-name items of the Russian dictionary.
 For each form, it compares the given name, the family name, and the patronymic with the parts of the sample, but not the middle names.

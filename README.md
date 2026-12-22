@@ -1,6 +1,6 @@
 # namekit
 
-Parse a free-form personal name into its parts and infer its grammatical gender.
+Parse a free-form personal name into its parts, infer its grammatical gender, and find variants of a given name.
 
 ```ts
 import { createParser } from "namekit"
@@ -137,6 +137,47 @@ It also reads:
 namekit returns no parts and no gender for an empty string and for words that cannot be a name, such as `user@example.com` or a name with digits or abbreviations like `Jr.`.
 It returns no parts either for words that it finds no evidence for, such as `admin`.
 
+### Find people by a short form of their name
+
+To make a search for `Bill Smith` also find `William Smith`, call `createVariantLookup` with `[enVariants]`, and search for the names that `getVariants` returns along with the one typed:
+
+```ts
+import { createVariantLookup } from "namekit"
+import { enVariants } from "namekit/locales"
+
+const { getVariants } = createVariantLookup([enVariants])
+
+getVariants("William")
+// { fullNames: [], shortForms: ["Bill", "Will", "Billy", "Willie", "Willy"], spellings: [] }
+
+getVariants("Bill")
+// { fullNames: ["William"], shortForms: [], spellings: [] }
+
+getVariants("Stephen")
+// { fullNames: [], shortForms: ["Steve", "Stevie"], spellings: ["Steven"] }
+```
+
+- `fullNames`: the full names that the name is a short form of.
+- `shortForms`: the short forms of the name.
+- `spellings`: other spellings of the name.
+
+All lists are empty for a name without known variants.
+A short form can have many full names, such as 12 for `Chris`, so take the first few when a long list makes your search slow or imprecise.
+
+`getVariants` takes a given name alone, in any case.
+Pass the given name directly when you have it: `getGivenName` can return `null` for a full name with a short form that the parser does not know, such as `Jen Smith`.
+
+`getVariants` returns only direct relations: `Bill` does not give `Will`, although both are short forms of `William`.
+To find other short forms too, look up each name in `fullNames`, collect its `shortForms`, leave out the names you already have, and rank the rest lower: `Bert` leads to `Al` through `Albert`, although a `Bert` can be a `Robert`.
+
+The built-in variants are:
+
+- `enVariants`: common names of the US, about 9 kB gzipped, which a tree-shaking bundler includes only when you import them.
+  Full names and spellings start with the names given most often at birth in the US.
+  Short forms start with those that people with the name use most, in the judgment of the namekit authors.
+
+For another language, pass an object with a `getVariants` method of your own to `createVariantLookup`.
+
 ### Add a language
 
 Define a locale for the language with `defineLocale` and pass it to `createParser`, alone or together with the built-in locales.
@@ -209,6 +250,8 @@ Locales of the same script share their evidence: with `elvish` and `en` together
   The curated list also adds `Ilya`, a Russian male name outside the 4000.
 - Family names have no recognizable form, so a name needs a recognized given name or an initial, such as `J. Smith`, and a name written family name first needs a comma: `Smith John` returns no parts.
 - Every name in Latin script is read as English, so a transliterated Russian name, such as `Dmitry Ivanov`, gets no evidence from its Russian form.
+- `enVariants` covers about 1000 full names and spellings.
+  It leaves out archaic short forms, such as `Dobbin` for `Robert`, equivalents in other languages, such as `Ivan` for `John`, and counterparts of the other gender, such as `Roberta` for `Robert`.
 
 ### `ru`
 
@@ -232,4 +275,5 @@ namekit's code is licensed under the MIT License.
 The dictionary of each locale is generated from a source and a curated list of the namekit authors under the MIT License:
 
 - `en`: English given names and the shares of male and female births from the [US Social Security Administration](https://www.ssa.gov/oact/babynames/limits.html), a work of the US government in the public domain.
+  The namekit authors curate `enVariants` and use the same data to order its full names and spellings.
 - `ru`: Cyrillic given names and their genders from [Wikidata](https://www.wikidata.org), available under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).

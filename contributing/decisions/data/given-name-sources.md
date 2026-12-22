@@ -4,11 +4,20 @@ The given-name dictionaries need names with a reliable gender, including names t
 
 ## Chosen sources
 
-- English: the 4000 most frequent names of US births from 1940, from the SSA (public domain), without the placeholders that it records for unnamed children, gendered when one sex has at least 95% of births.
-  The 95% threshold applies to these names; a curated list replaces the gender of short forms and of names of another gender in other languages, and adds `Ilya`, a Russian male name outside the 4000.
-  By the SSA data alone, `Alex` is 96% male, `Andrea` 99% female, and `Sasha` 96% female, which would be confident wrong answers for an Alexandra, an Italian Andrea, or a Russian Sasha.
-- Russian: Wikidata given-name items with a Cyrillic native label in Russian or in a language of Russia and its neighbors (CC0), about 1450 names with 0 conflicting genders in the snapshot of 2026-12, and a curated list of common diminutives and missing names.
-  Wikidata classifies Саша and Женя as unisex and Никита, Илья, and Кузьма as male, but lacks most diminutives, such as Дима or Маша.
+### English
+
+The dictionary has the 4000 most frequent names of US births from 1940, from the SSA (public domain), without the placeholders that it records for unnamed children.
+A name is gendered when one sex has at least 95% of its births.
+
+A curated list replaces the gender of short forms and of names of another gender in other languages, and adds `Ilya`, a Russian male name outside the 4000.
+By the SSA data alone, `Alex` is 96% male, `Andrea` 99% female, and `Sasha` 96% female, which would be confident wrong answers for an Alexandra, an Italian Andrea, or a Russian Sasha.
+
+### Russian
+
+The dictionary has the Wikidata given-name items with a Cyrillic native label in Russian or in a language of Russia and its neighbors (CC0): about 1450 names with 0 conflicting genders in the snapshot of 2026-12.
+
+A curated list adds common diminutives and missing names.
+Wikidata classifies Саша and Женя as unisex and Никита, Илья, and Кузьма as male, but lacks most diminutives, such as Дима or Маша.
 
 ## Alternatives
 

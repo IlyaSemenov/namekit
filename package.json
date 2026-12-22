@@ -1,6 +1,6 @@
 {
   "name": "namekit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Parse a free-form personal name into its parts, infer its grammatical gender, and find variants of a given name.",
   "keywords": [
     "english",

@@ -1,5 +1,17 @@
 # namekit
 
+## 0.3.0
+
+### Minor Changes
+
+- 0a26b46: Recognize about 180 more English given names, mostly short forms, such as `Jen` and `Zach`.
+- d944959: Recognize about 120 more Russian given names, including `Данил`, `Марья`, and `Эдгар` and short forms such as `Зина` and `Гарик`.
+
+### Patch Changes
+
+- d944959: Leave the role of `Васич` in `Иван Васич` and `Юрич` in `Иван Юрич` unknown instead of returning them as patronymics.
+- af01a51: Fix `Ronnie` and `Sammy`, also short for `Veronica` and `Samantha`, returned as male names.
+
 ## 0.2.0
 
 ### Minor Changes

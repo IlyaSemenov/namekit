@@ -56,6 +56,7 @@ The header of `curated-variants.txt` describes its format.
 The rules of each locale:
 
 - `en`:
+  - Add names from `curated-variants.txt` that the dictionary lacks to `curated-given-names.txt`, except for family name particles, such as `Del` in `Del Toro`.
   - Relate names as spellings only when they are pronounced alike: `Alexandra` and `Alexandria` are different names.
   - Do not take the order of short forms from the frequencies of births: they count the names registered at birth, where `Bobby` is more frequent than `Bob`, and `Bob` than `Rob`.
 - `ru`:
@@ -85,9 +86,9 @@ A count such as `3 wrong` means that namekit found the part in names without it,
 
 | Form                                      | Names | Given name   | Family name  | Patronymic  | Gender       |
 | ----------------------------------------- | ----: | ------------ | ------------ | ----------- | ------------ |
-| `en`, given name                          |  2023 | 88.7%, 100%  |              |             | 78.8%, 99.2% |
-| `en`, as written                          |  2023 | 88.7%, 100%  | 88.9%, 99.7% |             | 78.8%, 99.2% |
-| `en`, family name, comma, given name      |  2007 | 88.8%, 100%  | 88.9%, 100%  |             | 78.9%, 99.3% |
+| `en`, given name                          |  2023 | 90.1%, 100%  |              |             | 80.0%, 99.3% |
+| `en`, as written                          |  2023 | 90.1%, 100%  | 90.3%, 99.7% |             | 80.0%, 99.3% |
+| `en`, family name, comma, given name      |  2007 | 90.2%, 100%  | 90.3%, 100%  |             | 80.1%, 99.3% |
 | `en`, initial, family name                |  2023 |              | 100%, 100%   |             | none found   |
 | `ru`, given name                          |  1485 | 97.2%, 100%  |              |             | 97.2%, 100%  |
 | `ru`, given name, family name             |  1485 | 98.7%, 99.9% | 97.8%, 99.9% | 2 wrong     | 98.2%, 99.9% |

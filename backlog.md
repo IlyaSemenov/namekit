@@ -1,7 +1,6 @@
 # Backlog
 
 - [Russian given-name coverage](backlog/russian-given-name-coverage.md): recognizing more names of Central Asia and the Caucasus and rarer diminutives.
-- [English short forms in the parser](backlog/english-short-forms.md): recognizing `Jen Smith` and `Zach Smith`.
 - [Transliterated Russian names](backlog/transliterated-russian-names.md): reading `Ilya Semenov` with Russian evidence.
 - [Words that are given and family names](backlog/words-that-are-given-and-family-names.md): distinguishing given names from family names in `Андрей Калина`, `Марина Ким`, and `Калина А.`.
 - [Turkic patronymics](backlog/turkic-patronymics.md): reading `Мамед оглы` and `Ильхам кызы`.

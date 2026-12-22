@@ -9,8 +9,11 @@ The given-name dictionaries need names with a reliable gender, including names t
 The dictionary has the 4000 most frequent names of US births from 1940, from the SSA (public domain), without the placeholders that it records for unnamed children.
 A name is gendered when one sex has at least 95% of its births.
 
-A curated list replaces the gender of short forms and of names of another gender in other languages, and adds `Ilya`, a Russian male name outside the 4000.
+A curated list replaces the gender of short forms and of names of another gender in other languages.
 By the SSA data alone, `Alex` is 96% male, `Andrea` 99% female, and `Sasha` 96% female, which would be confident wrong answers for an Alexandra, an Italian Andrea, or a Russian Sasha.
+
+The list also adds names outside the 4000: `Ilya`, a Russian male name, and those of `enVariants`, mostly short forms, such as `Jen` and `Zach`, except for particles of family names, such as `Del`.
+The build does not derive these short forms from the list of name variants, because their genders need judgment: `Whit` is short for `Whitney`, mostly a female name, but is given to boys.
 
 ### Russian
 

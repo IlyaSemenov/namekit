@@ -46,6 +46,26 @@ describe("en", () => {
     expect(parseName("Ilya Semenov")).toMatchObject({ givenName: "Ilya", gender: "male" })
   })
 
+  it("recognizes short forms that people rarely get at birth", () => {
+    expect(parseName("Jen Smith")).toMatchObject({
+      givenName: "Jen",
+      familyName: "Smith",
+      gender: "female",
+    })
+    expect(parseName("Smith, Zach")).toMatchObject({
+      givenName: "Zach",
+      familyName: "Smith",
+      gender: "male",
+    })
+    // Short for `Melvin` and `Melissa`.
+    expect(parseName("Mel Smith")).toMatchObject({ givenName: "Mel", gender: null })
+  })
+
+  it("leaves Del unrecognized, as in the family name Del Toro", () => {
+    // `Del` is also a short form of `Delbert`.
+    expect(parseName("Del Toro")).toMatchObject({ givenName: null, familyName: null })
+  })
+
   it("matches names regardless of case and diacritics", () => {
     expect(parseName("JOHN")).toMatchObject({ givenName: "JOHN", gender: "male" })
     expect(parseName("José García")).toMatchObject({

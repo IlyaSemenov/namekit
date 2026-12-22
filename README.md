@@ -176,7 +176,7 @@ All lists are empty for a name without known variants.
 A short form can have many full names, such as 12 for `Chris`, so take the first few when a long list makes your search slow or imprecise.
 
 `getVariants` takes a given name alone, in any case.
-Pass the given name directly when you have it: `getGivenName` can return `null` for a full name with a short form that the parser does not know, such as `Jen Smith`.
+Pass the given name directly when you have it: `getVariants` knows some short forms that the parser does not recognize, such as `Del` in `Del Smith`.
 
 `getVariants` returns only direct relations: `Bill` does not give `Will`, although both are short forms of `William`.
 To find other short forms too, look up each name in `fullNames`, collect its `shortForms`, leave out the names you already have, and rank the rest lower: `Bert` leads to `Al` through `Albert`, although a `Bert` can be a `Robert`.
@@ -263,9 +263,8 @@ Locales of the same script share their evidence: with `elvish` and `en` together
 
 ### `en`
 
-- The dictionary has the 4000 most frequent given names of US births since 1940.
+- The dictionary has the 4000 most frequent given names of US births since 1940, and about 180 other names, mostly short forms, such as `Jen` and `Zach`.
 - Genders follow US births, corrected by a curated list: short forms that men and women go by, such as `Alex`, and names of another gender in other languages, such as `Andrea`, are treated as unisex.
-  The curated list also adds `Ilya`, a Russian male name outside the 4000.
 - Family names have no recognizable form, so a name needs a recognized given name or an initial, such as `J. Smith`, and a name written family name first needs a comma: `Smith John` returns no parts.
 - The recognized suffixes are `Jr`, `Jnr`, `Sr`, `Snr`, `II`, `III`, and `IV`.
   `V` cannot be told from an initial, so `John Smith V` returns no parts.

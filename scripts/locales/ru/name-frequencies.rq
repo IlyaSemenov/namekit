@@ -1,0 +1,20 @@
+# Number of people with Russian citizenship by given name.
+# The script puts into VALUES tuples of a name, its spelling as a label, and a regular expression that finds the name in the label of a person.
+# The label of a person decides between given-name items, because an item can stand for several names: people named Елена mostly have the item with the label "Элена" and the alias "Елена".
+# The joins run in the written order: the optimizer of the query service would start with all the people and time out.
+SELECT ?name (COUNT(DISTINCT ?person) AS ?people) WHERE {
+  hint:Query hint:optimizer "None" .
+  { SELECT DISTINCT ?name ?pattern ?given WHERE {
+    hint:SubQuery hint:optimizer "None" .
+    VALUES (?name ?label ?pattern) { %NAMES% }
+    { ?given rdfs:label ?label } UNION { ?given skos:altLabel ?label } UNION { ?given wdt:P1705 ?label }
+    ?given wdt:P31 ?class .
+    FILTER(?class IN (wd:Q12308941, wd:Q11879590, wd:Q3409032))
+  } }
+  ?person wdt:P735 ?given .
+  ?person wdt:P27 wd:Q159 .
+  ?person rdfs:label ?personLabel .
+  FILTER(LANG(?personLabel) = "ru")
+  FILTER(REGEX(?personLabel, ?pattern))
+}
+GROUP BY ?name

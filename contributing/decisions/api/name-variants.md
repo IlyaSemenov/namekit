@@ -12,7 +12,12 @@ getVariants("Bill") // { fullNames: ["William"], shortForms: [], spellings: [] }
 ```
 
 The variants of a language are an export of `namekit/locales` apart from its locale, which a tree-shaking bundler drops when it is unused.
-In a minified, gzipped bundle produced with Bun, `enVariants` with the lookup takes about 9 kB, and a consumer of `createParser` and `en` alone gets none of it.
+A consumer of `createParser` and a locale alone gets none of the variants.
+
+The size of the variants with the lookup, in a minified, gzipped bundle produced with Bun:
+
+- `enVariants`: about 9 kB.
+- `ruVariants`: about 3 kB.
 
 ## Alternatives
 

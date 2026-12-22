@@ -139,7 +139,7 @@ It returns no parts either for words that it finds no evidence for, such as `adm
 
 ### Find people by a short form of their name
 
-To make a search for `Bill Smith` also find `William Smith`, call `createVariantLookup` with `[enVariants]`, and search for the names that `getVariants` returns along with the one typed:
+To make a search for `Bill Smith` also find `William Smith`, pass the variants for the languages of your users' names to `createVariantLookup`, and search for the names that `getVariants` returns along with the one typed:
 
 ```ts
 import { createVariantLookup } from "namekit"
@@ -170,11 +170,14 @@ Pass the given name directly when you have it: `getGivenName` can return `null` 
 `getVariants` returns only direct relations: `Bill` does not give `Will`, although both are short forms of `William`.
 To find other short forms too, look up each name in `fullNames`, collect its `shortForms`, leave out the names you already have, and rank the rest lower: `Bert` leads to `Al` through `Albert`, although a `Bert` can be a `Robert`.
 
-The built-in variants are:
+`namekit/locales` exports the built-in variants, each with the size it adds to a bundle, gzipped:
 
-- `enVariants`: common names of the US, about 9 kB gzipped, which a tree-shaking bundler includes only when you import them.
-  Full names and spellings start with the names given most often at birth in the US.
-  Short forms start with those that people with the name use most, in the judgment of the namekit authors.
+- `enVariants`: common names of the US, about 9 kB;
+- `ruVariants`: common Russian names, about 3 kB.
+
+A tree-shaking bundler includes only the variants you import.
+
+Each list starts with the most common names: full names and spellings are ordered by [public data](#data-sources), and short forms by the judgment of the namekit authors.
 
 For another language, pass an object with a `getVariants` method of your own to `createVariantLookup`.
 
@@ -263,6 +266,8 @@ Locales of the same script share their evidence: with `elvish` and `en` together
   - after a female given name, it is read as a family name, as in `Анна Семенович`;
   - otherwise its role is left unknown, as in `Иван Бабич`, where `Бабич` is no patronymic of a known name, or `А. Семенович`.
 - Turkic patronymics, such as `Мамед оглы`, are not supported.
+- `ruVariants` covers about 250 full names and spellings.
+  It leaves out archaic short forms and those that a suffix makes from another short form, such as `Сашка`, `Сашенька`, or `Серёга`.
 
 ## Versioning
 
@@ -277,3 +282,4 @@ The dictionary of each locale is generated from a source and a curated list of t
 - `en`: English given names and the shares of male and female births from the [US Social Security Administration](https://www.ssa.gov/oact/babynames/limits.html), a work of the US government in the public domain.
   The namekit authors curate `enVariants` and use the same data to order its full names and spellings.
 - `ru`: Cyrillic given names and their genders from [Wikidata](https://www.wikidata.org), available under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+  The namekit authors curate `ruVariants` and use the numbers of people with each name from Wikidata to order its full names and spellings.

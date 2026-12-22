@@ -19,13 +19,23 @@ It writes `src/locales/<locale>/names.generated.ts` and prints the number of nam
 For a locale with `curated-variants.txt`, it also writes `variants.generated.ts` beside it and prints the number of full names and spellings in it.
 Never edit the generated files by hand.
 
-The current sources:
-
-- `en`: the SSA data on given names of US births, downloaded from a pinned Wayback Machine copy into `.cache/` and checked by its SHA-256.
-  The build drops the placeholders that the data records for children registered without a name, such as `Unknown` and `Baby`, then keeps the 4000 most frequent names since 1940.
-- `ru`: the snapshot of the Cyrillic given names of Wikidata that `given-names.rq` selects.
-
 Run `bun run dictionaries --refresh` to query online sources again and update their snapshots; review the diff of the snapshots, because Wikidata changes over time.
+
+## Current sources
+
+### `en`
+
+The dictionary comes from the SSA data on given names of US births, downloaded from a pinned Wayback Machine copy into `.cache/` and checked by its SHA-256.
+The build drops the placeholders that the data records for children registered without a name, such as `Unknown` and `Baby`, then keeps the 4000 most frequent names since 1940.
+
+The same data orders the name variants.
+
+### `ru`
+
+The dictionary comes from `given-names.csv`, the snapshot of the Cyrillic given names of Wikidata that `given-names.rq` selects.
+
+The snapshot `name-frequencies.csv` orders the name variants: it has the number of people in Wikidata with each full name and spelling of `curated-variants.txt`.
+The build queries Wikidata for the names that this snapshot lacks and drops those that left the list, so commit the snapshot with the list.
 
 ## Curating names
 
@@ -39,11 +49,18 @@ The header of `curated-variants.txt` describes its format.
 
 - Prefer precision to coverage: add a short form only when people with the full name commonly go by it today.
 - Order short forms by how common they are for the full name, by judgment.
-  Do not take the order from the frequencies of births: they count the names registered at birth, where `Bobby` is more frequent than `Bob`, and `Bob` than `Rob`.
-- Relate names as spellings only when they are pronounced alike: `Alexandra` and `Alexandria` are different names.
 - When adding a spelling of a short form, such as `Katy` for `Katie`, also add it to the full names that it is short for: the build does not derive this, because it would relate `John` to `Jonathan` through `Jon`.
 - Relate names that differ only in spelling on a line without a colon when they do not share all their short forms, such as `Jeffrey, Geoffrey`.
 - Do not copy names from a source that [name variant sources](../decisions/data/name-variant-sources.md) rejects.
+
+The rules of each locale:
+
+- `en`:
+  - Relate names as spellings only when they are pronounced alike: `Alexandra` and `Alexandria` are different names.
+  - Do not take the order of short forms from the frequencies of births: they count the names registered at birth, where `Bobby` is more frequent than `Bob`, and `Bob` than `Rob`.
+- `ru`:
+  - Relate as spellings also the forms of one name that people use for the same person, such as `Наталья` and `Наталия` or `Даниил` and `Данила`.
+  - Leave out short forms that a suffix makes from another short form, such as `Сашка` or `Серёга`, unless the form is the usual short form of the name, such as `Вадик` or `Андрюша`.
 
 ## Evaluating
 

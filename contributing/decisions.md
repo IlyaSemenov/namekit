@@ -10,7 +10,7 @@
 ## Data
 
 - [Given-name sources](decisions/data/given-name-sources.md): Wikidata and SSA with curated lists, rather than OpenCorpora, russiannames, petrovich, natasha, or BenchCommons.
-- [Name variant sources](decisions/data/name-variant-sources.md): a list curated by the authors, rather than carltonnorthern/nicknames, common_nickname_csv, Wiktionary, or Wikidata.
+- [Name variant sources](decisions/data/name-variant-sources.md): lists curated by the authors, ordered by SSA and Wikidata counts, rather than carltonnorthern/nicknames, common_nickname_csv, Wiktionary, or the relations of Wikidata.
 
 ## Packaging
 

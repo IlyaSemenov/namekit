@@ -6,7 +6,7 @@ export interface NameVariants {
   fullNames: string[]
   /** The short forms of the name, such as `Bill` for `William`. */
   shortForms: string[]
-  /** Other spellings of the name, such as `Steven` for `Stephen`. */
+  /** Other spellings of the name, such as `Steven` for `Stephen` or `Софья` for `София`. */
   spellings: string[]
 }
 

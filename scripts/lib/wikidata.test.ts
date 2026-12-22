@@ -17,6 +17,10 @@ describe("parseWikidataResult", () => {
     ])
   })
 
+  it("returns no rows for an empty result when it is allowed", () => {
+    expect(parseWikidataResult("item,name\n", columns, { allowEmpty: true })).toEqual([])
+  })
+
   it.each([
     ["", "no header"],
     ["java.util.concurrent.TimeoutException", "no header"],

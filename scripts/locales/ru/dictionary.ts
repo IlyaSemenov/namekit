@@ -5,6 +5,8 @@ import { toRussianKey } from "../../../src/locales/ru/rules"
 import { addName, type DictionarySource, type GenderCode } from "../../lib/dictionary"
 import { queryWikidata, toEntityId } from "../../lib/wikidata"
 
+import { loadRussianFrequencies } from "./frequencies"
+
 const snapshotFile = join(import.meta.dir, "given-names.csv")
 
 const wikidataClasses: Record<string, GenderCode> = {
@@ -27,6 +29,7 @@ export const dictionary: DictionarySource = {
     }
     return names
   },
+  loadFrequencies: loadRussianFrequencies,
 }
 
 /** Queries Wikidata and writes the snapshot of names and genders, sorted for stable diffs. */

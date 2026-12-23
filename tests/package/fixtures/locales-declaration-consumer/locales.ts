@@ -14,7 +14,7 @@ import {
   getGivenGender,
   locales,
   variantDictionaries,
-} from "../declarations-locales/locales.js"
+} from "../declarations/locales-only/locales.js"
 
 createParser(locales)
 const evidence: WordEvidence = analyze("Анна")
